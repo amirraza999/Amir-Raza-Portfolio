@@ -1,6 +1,6 @@
 // Google Tag Manager container ID (looks like "GTM-XXXXXXX"). Leave empty to switch GTM off.
 // The Meta Pixel itself is added inside GTM, not here.
-export const GTM_ID = "";
+export const GTM_ID = "GTM-NFTDC9NZ";
 
 /**
  * Sends key actions to the GTM dataLayer so tags (Meta Pixel, GA4, Google Ads) can use them as triggers.
