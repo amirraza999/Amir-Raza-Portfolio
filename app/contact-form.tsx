@@ -11,7 +11,19 @@ export default function ContactForm() {
     const service = String(values.get("service") ?? "").trim();
     const details = String(values.get("details") ?? "").trim();
     const message = `Hi Amir! I’m ${name}.\n\nService: ${service}\n\nAbout my project: ${details}\n\n(Sent from amirraza.me)`;
-    window.location.href = waLink(message);
+    const url = waLink(message);
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[]; google_tag_manager?: unknown };
+    w.dataLayer = w.dataLayer || [];
+    if (w.google_tag_manager) {
+      // Give GTM (Meta Pixel "Lead") a moment to send before leaving for WhatsApp.
+      let done = false;
+      const go = () => { if (!done) { done = true; window.location.href = url; } };
+      w.dataLayer.push({ event: "lead_form_submit", service, page_path: window.location.pathname, eventCallback: go, eventTimeout: 600 });
+      setTimeout(go, 700);
+    } else {
+      w.dataLayer.push({ event: "lead_form_submit", service, page_path: window.location.pathname });
+      window.location.href = url;
+    }
   }
 
   return <form className="contact-form" onSubmit={handleSubmit}>
