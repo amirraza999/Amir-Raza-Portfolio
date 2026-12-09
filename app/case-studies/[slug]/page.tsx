@@ -93,7 +93,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
 
     {/* 7. Results */}
     {results.length>0&&<section className="section cs-results"><div className="shell">
-      <div className="section-head"><div><span className="eyebrow">Results</span><h2>Measured in<br/><em>Ads Manager.</em></h2></div><p className="head-copy">{detail.metricsPeriod}. Purchase-only figures, default attribution (7-day click, 1-day view).</p></div>
+      <div className="section-head"><div><span className="eyebrow">Results</span><h2>Measured in<br/><em>Ads Manager.</em></h2></div><p className="head-copy">{detail.metricsPeriod}. {roasMetric?"Purchase-only figures":"Messaging conversion figures"}, default attribution (7-day click, 1-day view).</p></div>
       <div className="cs-table-wrap"><table className="cs-table"><thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">Measurement period</th></tr></thead>
         <tbody>{results.map(r=><tr key={r.metric}><th scope="row">{r.metric}</th><td>{r.value}</td><td>{detail.metricsPeriod}</td></tr>)}</tbody></table></div>
       {roasValue&&!Number.isNaN(roasValue)&&<RoasMeter value={roasValue} label={roasMetric!.label} display={roasMetric!.value}/>}
