@@ -1,27 +1,121 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CTA, PageShell, ProjectPreview, RoasMeter } from "../../components";
-import { caseDetails, projectThumbnail, projects } from "../../data";
+import { PageShell, ProjectPreview, RoasMeter } from "../../components";
+import { caseDetails, projectThumbnail, projects, waLink } from "../../data";
+import { reviews } from "../../reviews-data";
 import { JsonLd, PageSchema, lastUpdated, pageMeta } from "../../seo";
 import { cdn } from "../../asset";
-function fitDescription(t:string,max=150){if(t.length<=max)return t;const cut=t.slice(0,max-1);return cut.slice(0,cut.lastIndexOf(" ")).replace(/[,;:·.s]+$/,"")+"…";}
+
+function fitDescription(t:string,max=150){if(t.length<=max)return t;const cut=t.slice(0,max-1);return cut.slice(0,cut.lastIndexOf(" ")).replace(/[,;:·.\s]+$/,"")+"…";}
 export const dynamicParams=false;
 export function generateStaticParams(){return projects.filter(p=>p.caseStudy&&caseDetails[p.slug]).map(p=>({slug:p.slug}));}
+
+type Detail=(typeof caseDetails)[string];
+const findMetric=(d:Detail,re:RegExp)=>d.metrics.find(m=>re.test(m.label));
+
+/** Result-led headline built only from verified metrics; falls back to the client name when no measured result exists. */
+function headline(name:string,d:Detail){
+  if(!d.metricsPeriod) return {h1:name,sub:null as string|null};
+  const roas=findMetric(d,/roas/i),purchases=findMetric(d,/purchases/i);
+  if(roas&&purchases) return {h1:`${name}: ${roas.value} average purchase ROAS on ${purchases.value} website purchases`,sub:null};
+  const first=d.metrics[0];
+  return {h1:`${name}: ${first.value} ${first.label}`,sub:null};
+}
+
+const takeaways=[
+  ["A store built to convert makes every ad rupee work harder.","Paid traffic only pays back when product pages, offers and checkout remove doubt instead of adding it."],
+  ["Creative and offers decide ad performance as much as targeting.","Testing angles, visuals and offers is usually where the biggest swings in cost per purchase come from."],
+  ["Optimise for purchases, not clicks.","Campaigns structured and judged on completed purchases and purchase ROAS scale more safely than campaigns judged on reach or CTR."],
+  ["Scale on data, not on a good day.","Budget moves only after cost per purchase and ROAS hold steady, so growth does not erase margin."],
+  ["Store, ads and CRO work best as one system.","When the same person owns the storefront and the campaigns, fixes on one side show up in the numbers on the other."],
+];
+
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const project=projects.find(p=>p.slug===slug&&p.caseStudy);const detail=caseDetails[slug];if(!project||!detail)return{title:"Case Study"};const image=projectThumbnail(project);return pageMeta({title:`${project.name} Case Study: ${project.result} | Amir Raza`.length<=65?`${project.name} Case Study: ${project.result} | Amir Raza`:`${project.name} Case Study | Amir Raza`,description:fitDescription(`${detail.intro} ${project.name} case study by Amir Raza.`.length<=150?`${detail.intro} ${project.name} case study by Amir Raza.`:detail.intro),path:`/case-studies/${slug}`,type:"article",image:{url:image,alt:`${project.name} website design`},keywords:[`${project.name} case study`,project.name,...project.tags]});}
+
 export default async function CaseStudy({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
   const project=projects.find(p=>p.slug===slug&&p.caseStudy);
   const detail=caseDetails[slug];
   if(!project||!detail)notFound();
-  const roasMetric=detail.metrics.find(m=>/roas/i.test(m.label));
+  const roasMetric=findMetric(detail,/roas/i);
   const roasValue=roasMetric?parseFloat(roasMetric.value):null;
+  const {h1}=headline(project.name,detail);
+  const quote=reviews.find(r=>r.caseStudy===slug);
+  const services=detail.services??project.tags.filter(t=>/shopify|meta|google|tiktok|cro|brand|seo|daraz/i.test(t));
+  const primary=roasMetric??detail.metrics[0];
+  const secondary=detail.metrics.filter(m=>m!==primary&&!/spend/i.test(m.label)).map(m=>`${m.value} ${m.label}`);
+  const platforms=[services.some(s=>/shopify/i.test(s))&&"Shopify",detail.metricsPeriod&&"Meta Ads Manager"].filter(Boolean).join(", ");
+  const snapshot:[string,string|undefined][]=[
+    ["Client",project.name],
+    ["Industry",project.industry],
+    ["Market",detail.market],
+    ["Business model",detail.model],
+    ["Services delivered",services.join(" · ")],
+    ["Results measured",detail.metricsPeriod],
+    ["Primary result",detail.metricsPeriod&&primary?`${primary.value} ${primary.label}`:undefined],
+    ["Secondary results",detail.metricsPeriod&&secondary.length?secondary.join(" · "):undefined],
+    ["Platforms",platforms||undefined],
+  ];
+  const results=detail.results??(detail.metricsPeriod?detail.metrics.map(m=>({metric:m.label.charAt(0).toUpperCase()+m.label.slice(1),value:m.value})):[]);
   return <PageShell>
-    <PageSchema path={`/case-studies/${slug}`} name={`${project.name} case study`} description={detail.intro} crumbs={[["Case Studies","/case-studies"],[project.name,`/case-studies/${slug}`]]} speakable={[".case-hero h1",".case-hero p",".case-metrics"]}/>
-    <JsonLd data={{"@context":"https://schema.org","@type":"Article","@id":`https://amirraza.me/case-studies/${slug}#article`,headline:`${project.name} case study`,description:detail.intro,image:`https://amirraza.me${projectThumbnail(project)}`,dateModified:lastUpdated,inLanguage:"en",author:{"@id":"https://amirraza.me/#person"},publisher:{"@id":"https://amirraza.me/#business"},mainEntityOfPage:`https://amirraza.me/case-studies/${slug}`,about:{"@type":"Organization",name:project.name,url:`https://${project.domain}`},keywords:project.tags.join(", "),articleSection:project.industry}}/>
-    <section className="case-hero"><div className="shell"><span className="eyebrow">{detail.eyebrow}</span><h1>{project.name}</h1><p>{detail.intro}</p>{!project.offline&&<a className="case-live-link" href={`https://${project.domain}/`} target="_blank" rel="noopener noreferrer">Visit live store <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}<div className="case-metrics">{detail.metrics.map(m=><div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>)}</div>{detail.metricsPeriod&&<p className="case-period">Source: Meta Ads Manager · {detail.metricsPeriod}</p>}{roasValue&&!Number.isNaN(roasValue)&&<RoasMeter value={roasValue} label={roasMetric!.label} display={roasMetric!.value}/>}</div></section>
-    <section className="case-showcase"><div className="shell"><div className="case-showcase-copy"><span className="eyebrow">Complete storefront experience</span><h2>Designed across<br/><em>every key view.</em></h2><p>Homepage, product discovery and lower-page details presented together in one complete website showcase.</p></div><div className="case-preview"><ProjectPreview project={project} loading="eager" size="large"/></div></div></section>
-    {detail.proof&&<section className="case-proof"><div className="shell"><div className="case-proof-head"><div><span className="eyebrow">{detail.proof.earlier?"Earlier campaign proof":"Verified campaign proof"}</span><h2>Results backed by<br/><em>Ads Manager.</em></h2></div><p>{detail.proof.earlier?"Store design shows what was built. This Ads Manager record is an earlier snapshot (its caption lists the dates); the figures above cover the more recent period.":"Store design shows what was built. This campaign record shows the measurable performance delivered after launch."}</p></div><figure className="case-proof-frame"><img src={cdn(detail.proof.image)} alt={detail.proof.alt} decoding="async"/><figcaption>{detail.proof.caption}</figcaption></figure></div></section>}
-    <section className="section case-study-content"><div className="shell study-grid"><div><span className="eyebrow">The challenge</span><h2>What had to change.</h2><p>{detail.challenge}</p></div><div><span className="eyebrow">The strategy</span><h2>Focused moves.</h2><ol>{detail.strategy.map((s,i)=><li key={s}><span>0{i+1}</span>{s}</li>)}</ol></div></div></section>
-    <CTA/>
+    <PageSchema path={`/case-studies/${slug}`} name={`${project.name} case study`} description={detail.intro} crumbs={[["Case Studies","/case-studies"],[project.name,`/case-studies/${slug}`]]} speakable={[".case-hero h1",".case-hero p",".cs-snapshot"]}/>
+    <JsonLd data={{"@context":"https://schema.org","@type":"Article","@id":`https://amirraza.me/case-studies/${slug}#article`,headline:h1,description:detail.intro,image:`https://amirraza.me${projectThumbnail(project)}`,dateModified:lastUpdated,inLanguage:"en",author:{"@id":"https://amirraza.me/#person"},publisher:{"@id":"https://amirraza.me/#business"},mainEntityOfPage:`https://amirraza.me/case-studies/${slug}`,about:{"@type":"Organization",name:project.name,url:`https://${project.domain}`},keywords:project.tags.join(", "),articleSection:project.industry}}/>
+
+    {/* 1. Result-led headline */}
+    <section className="case-hero"><div className="shell">
+      <span className="eyebrow">{detail.eyebrow}</span>
+      <h1 className={detail.metricsPeriod?"cs-headline":undefined}>{h1}</h1>
+      <p>{detail.intro}</p>
+      {!project.offline&&<a className="case-live-link" href={`https://${project.domain}/`} target="_blank" rel="noopener noreferrer">Visit live store <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
+      {detail.metricsPeriod&&<><div className="case-metrics">{detail.metrics.map(m=><div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>)}</div><p className="case-period">Source: Meta Ads Manager · purchase-only · {detail.metricsPeriod}</p></>}
+    </div></section>
+
+    {/* 2. At-a-glance snapshot */}
+    <section className="section cs-snapshot-section"><div className="shell">
+      <span className="eyebrow">At a glance</span>
+      <dl className="cs-snapshot">{snapshot.filter(([,v])=>v).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div></section>
+
+    <section className="case-showcase"><div className="shell"><div className="case-showcase-copy"><span className="eyebrow">The storefront</span><h2>Designed across<br/><em>every key view.</em></h2><p>Homepage, product discovery and lower-page details presented together in one complete website showcase.</p></div><div className="case-preview"><ProjectPreview project={project} loading="eager" size="large"/></div></div></section>
+
+    {/* 3–4. Background and challenge */}
+    <section className="section case-study-content"><div className="shell study-grid">
+      <div><span className="eyebrow">Client background</span><h2>Where it started.</h2><p>{detail.intro}</p></div>
+      <div><span className="eyebrow">The challenge</span><h2>What had to change.</h2><p>{detail.challenge}</p></div>
+    </div></section>
+
+    {/* 5–6. Strategy and execution */}
+    <section className="section soft cs-execution"><div className="shell">
+      <div className="section-head"><div><span className="eyebrow">Strategy &amp; execution</span><h2>What was<br/><em>done.</em></h2></div><p className="head-copy">Delivered: {services.join(" · ")}.</p></div>
+      <ol className="cs-steps">{detail.strategy.map((s,i)=><li key={s}><span>{String(i+1).padStart(2,"0")}</span><p>{s}</p></li>)}</ol>
+    </div></section>
+
+    {/* 7. Results */}
+    {results.length>0&&<section className="section cs-results"><div className="shell">
+      <div className="section-head"><div><span className="eyebrow">Results</span><h2>Measured in<br/><em>Ads Manager.</em></h2></div><p className="head-copy">{detail.metricsPeriod}. Purchase-only figures, default attribution (7-day click, 1-day view).</p></div>
+      <div className="cs-table-wrap"><table className="cs-table"><thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">Measurement period</th></tr></thead>
+        <tbody>{results.map(r=><tr key={r.metric}><th scope="row">{r.metric}</th><td>{r.value}</td><td>{detail.metricsPeriod}</td></tr>)}</tbody></table></div>
+      {roasValue&&!Number.isNaN(roasValue)&&<RoasMeter value={roasValue} label={roasMetric!.label} display={roasMetric!.value}/>}
+      <p className="data-note">Baseline figures from before the engagement are not disclosed, so this table shows results achieved during the period, not a before-and-after change. Results vary by business, offer, market and budget.</p>
+    </div></section>}
+
+    {detail.proof&&<section className="case-proof"><div className="shell"><div className="case-proof-head"><div><span className="eyebrow">{detail.proof.earlier?"Earlier campaign proof":"Verified campaign proof"}</span><h2>Results backed by<br/><em>Ads Manager.</em></h2></div><p>{detail.proof.earlier?"An earlier Ads Manager snapshot from the same account (dates in the caption). The results table above covers the latest period.":"This campaign record shows the measurable performance delivered after launch."}</p></div><figure className="case-proof-frame"><img src={cdn(detail.proof.image)} alt={detail.proof.alt} decoding="async"/><figcaption>{detail.proof.caption}</figcaption></figure></div></section>}
+
+    {/* 8. Client proof */}
+    <section className="section cs-quote-section"><div className="shell">
+      <span className="eyebrow">Client proof</span>
+      {quote?<figure className="cs-quote"><blockquote>“{quote.quote}”</blockquote><figcaption>— {quote.name}, {quote.role}</figcaption></figure>:<p className="cs-quote-empty">Client testimonial available upon request.</p>}
+    </div></section>
+
+    {/* 9. Key takeaways */}
+    <section className="section soft cs-takeaways"><div className="shell">
+      <div className="section-head"><div><span className="eyebrow">Key takeaways</span><h2>Lessons for<br/><em>your store.</em></h2></div></div>
+      <ul className="cs-lessons">{takeaways.map(([t,d])=><li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+    </div></section>
+
+    {/* 10. Call to action */}
+    <section className="cta"><div className="shell"><div className="cta-panel"><div className="cta-copy"><h2>Want a similar growth system for your store?</h2><p>Book a free strategy call with Amir Raza. He will review your store, advertising and biggest conversion opportunity, then recommend the most practical next step.</p></div><a className="button cta-button" href={waLink(`Hi Amir, I read the ${project.name} case study and I'd like to book a free strategy call.`)}>Book your free strategy call <span>→</span></a></div></div></section>
+    <p className="shell cs-more"><Link prefetch={false} href="/case-studies">← All case studies</Link></p>
   </PageShell>
 }
