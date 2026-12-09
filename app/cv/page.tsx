@@ -25,7 +25,7 @@ function Hl({ text }: { text: string }) {
 
 const faqs = [
   { q: "Who is Amir Raza?", a: `Amir Raza is a ${title} based in Karachi, Pakistan, working with ecommerce brands worldwide. Since April 2023 he has worked as an eCommerce CRO & Conversion Strategist, building and optimising Shopify stores and running Meta, Google and TikTok ads.` },
-  { q: "What results has Amir Raza delivered?", a: `In the last 90 days (${verifiedPerformance.period}) his Meta Ads campaigns produced ${verifiedPerformance.purchases} purchases at ${verifiedPerformance.averageRoas} average Purchase ROAS across seven ad accounts for six brands, with a peak of ${verifiedPerformance.highestRoas}, verified in Meta Ads Manager. He has worked on 30 ecommerce stores across 10+ industries, lifting conversion rates by 15% and AOV by 25%.` },
+  { q: "What results has Amir Raza delivered?", a: `In Q4 2026 to date (${verifiedPerformance.period}) his Meta Ads campaigns produced ${verifiedPerformance.purchases} purchases at ${verifiedPerformance.averageRoas} average Purchase ROAS across seven ad accounts for six brands, with a peak of ${verifiedPerformance.highestRoas}, verified in Meta Ads Manager. He has worked on 30 ecommerce stores across 10+ industries, lifting conversion rates by 15% and AOV by 25%.` },
   { q: "What services does Amir Raza offer?", a: "Shopify store development and CRO audits, A/B testing, Meta, Google and TikTok ads management, GA4 and pixel tracking, upsell and bundle setup, and Daraz store management." },
   { q: "Which tools does Amir Raza use?", a: "GA4, Shopify Analytics, Meta Pixel, Hotjar, Microsoft Clarity, Meta Ads Manager, Google Ads, TikTok Ads, Shopify, WooCommerce, Daraz, WordPress, Canva, Photoshop and Illustrator." },
   { q: "How can I hire Amir Raza?", a: "Message him on WhatsApp at +92 303 0786960, email amirraza960@outlook.com, or connect on LinkedIn at linkedin.com/in/iamamirraza. He is open to freelance projects and remote roles." },
@@ -78,7 +78,7 @@ const experience = [
 ];
 
 const achievements = [
-  `${verifiedPerformance.purchases} purchases and ${verifiedPerformance.averageRoas} average Purchase ROAS from Meta Ads in 90 days, verified in Ads Manager (peak account ROAS ${verifiedPerformance.highestRoas}).`,
+  `${verifiedPerformance.purchases} purchases and ${verifiedPerformance.averageRoas} average Purchase ROAS from Meta Ads in Q4 2026 to date, verified in Ads Manager (peak account ROAS ${verifiedPerformance.highestRoas}).`,
   "Lifted overall conversion rates by 15% across Shopify stores through structured audits, targeted A/B tests and behaviour-led product page redesigns.",
   "Grew average order value by 25% with upsell and cross-sell flows tested for placement, timing and offer relevance.",
   "Improved paid-campaign ROI by 30% through disciplined creative and audience testing.",
@@ -185,7 +185,7 @@ export default function CV() {
         </header>
 
         <section className="cv-block"><h3>Professional summary</h3>
-          <p>For <strong>3+ years</strong> I have worked inside Shopify stores, not just building them but finding out why visitors leave without buying and fixing it. I read GA4, heatmaps and session recordings, form a hypothesis, test it and scale what wins. On the acquisition side I manage Meta Ads for ecommerce brands: <strong>{verifiedPerformance.purchases} purchases at {verifiedPerformance.averageRoas} average Purchase ROAS</strong> in the last 90 days, verified in Ads Manager. I have worked on <strong>30 ecommerce stores across 10+ industries</strong>, grown conversion rates and AOV, and helped brands earn more from the traffic they already have.</p>
+          <p>For <strong>3+ years</strong> I have worked inside Shopify stores, not just building them but finding out why visitors leave without buying and fixing it. I read GA4, heatmaps and session recordings, form a hypothesis, test it and scale what wins. On the acquisition side I manage Meta Ads for ecommerce brands: <strong>{verifiedPerformance.purchases} purchases at {verifiedPerformance.averageRoas} average Purchase ROAS</strong> in Q4 2026 to date, verified in Ads Manager. I have worked on <strong>30 ecommerce stores across 10+ industries</strong>, grown conversion rates and AOV, and helped brands earn more from the traffic they already have.</p>
         </section>
 
         <section className="cv-block"><h3>Core competencies</h3>

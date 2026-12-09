@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA, PageShell } from "../components";
-import { waLink } from "../data";
+import { verifiedPerformance, waLink } from "../data";
 import { googleProfileUrl, googleReviewUrl, reviews } from "../reviews-data";
 import { PageSchema, pageMeta } from "../seo";
 import ReviewWall from "./review-wall";
@@ -25,7 +25,7 @@ export default function ReviewsPage() {
       <div className="rv-proof">
         <div><b>★★★★★</b><span>{reviews.length} client reviews</span></div>
         <div><b>30</b><span>stores built</span></div>
-        <div><b>4.78X</b><span>average ROAS</span></div>
+        <div><b>{verifiedPerformance.averageRoas}</b><span>average ROAS</span></div>
       </div>
     </div></section>
 

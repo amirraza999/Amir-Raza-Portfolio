@@ -28,7 +28,7 @@ const services: Service[] = [
     summary: "Meta campaigns managed around profitable purchases, not likes or cheap clicks.",
     includes: ["Account, Pixel and Conversions API audit", "Campaign structure and audience strategy", "Creative and copy testing", "Retargeting and catalogue ads", "Budget scaling based on ROAS", "Clear weekly performance reports"],
     bestFor: "Ecommerce brands that want consistent, measurable sales from Facebook and Instagram.",
-    proof: { text: `${verifiedPerformance.purchases} purchases at ${verifiedPerformance.averageRoas} average Purchase ROAS in the last 90 days, verified in Ads Manager.`, href: "/results", link: "See verified results" } },
+    proof: { text: `${verifiedPerformance.purchases} purchases at ${verifiedPerformance.averageRoas} average Purchase ROAS in Q4 2026 to date (1 Oct–8 Dec), verified in Ads Manager.`, href: "/results", link: "See verified results" } },
   { id: "google-ads", title: "Google Ads Management", image: "google-ads", kicker: "Performance marketing",
     summary: "Search, Shopping and Performance Max campaigns that reach customers when they are ready to buy.",
     includes: ["Keyword and competitor research", "Search, Shopping and Performance Max setup", "Merchant Center and product feed", "Conversion tracking with GA4", "Negative keywords and bid optimisation", "Monthly reporting and next steps"],
