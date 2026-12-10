@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     siteName: "Amir Raza",
     title: "Amir Raza | Shopify Expert & Meta Ads Specialist",
     description: "6,369 verified purchases at 4.65X average ROAS. Shopify stores, Meta, Google and TikTok ads, CRO. Book a free consultation.",
-    images: [{ url: "/og/amir-raza-portfolio.jpg", width: 1200, height: 630, alt: "Amir Raza portfolio: Shopify stores and Meta Ads, 6,369 verified sales at 4.65X ROAS" }],
+    images: [{ url: "/og/amir-raza-share.jpg", width: 1200, height: 630, alt: "Amir Raza: Shopify stores that convert, Meta Ads that sell more. 6,369 verified sales at 4.65X ROAS" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Amir Raza | Shopify Expert & Meta Ads Specialist",
     description: "6,369 verified purchases at 4.65X average ROAS. Shopify, Meta, Google and TikTok ads.",
-    images: ["/og/amir-raza-portfolio.jpg"],
+    images: ["/og/amir-raza-share.jpg"],
   },
   other: { "geo.region": "PK-SD", "geo.placename": "Karachi", "geo.position": "24.8607;67.0011", ICBM: "24.8607, 67.0011" },
 };

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteUrl = "https://amirraza.me";
 export const siteName = "Amir Raza";
 export const lastUpdated = "2026-11-23";
-const defaultImage = { url: "/og/amir-raza-portfolio.jpg", width: 1200, height: 630, alt: "Amir Raza portfolio: Shopify stores and Meta Ads, 6,369 verified sales at 4.65X ROAS" };
+const defaultImage = { url: "/og/amir-raza-share.jpg", width: 1200, height: 630, alt: "Amir Raza: Shopify stores that convert, Meta Ads that sell more. 6,369 verified sales at 4.65X ROAS" };
 
 type Img = { url: string; width?: number; height?: number; alt: string };
 
