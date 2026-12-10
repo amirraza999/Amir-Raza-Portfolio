@@ -1860,3 +1860,4 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
 .rw-phone-poster:hover .rw-play{transform:translate(-50%,-50%) scale(1.08)}
 .rw-video-stage .rw-badge{left:14px;top:14px}
 .rw-summary{margin:14px 0 18px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.rw-phone{box-sizing:content-box;aspect-ratio:9/20;width:min(190px,52%)}
