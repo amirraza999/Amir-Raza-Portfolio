@@ -26,7 +26,6 @@ function Video({ media, name }: { media: Extract<NonNullable<Review["media"]>, {
               <span className="rw-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
             </button>}
       </div>
-      <span className="rw-badge">Video review</span>
     </div>;
   }
   if (playing) {
