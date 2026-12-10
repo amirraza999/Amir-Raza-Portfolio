@@ -7,9 +7,9 @@ import { cdn } from "../asset";
 
 export const metadata: Metadata = pageMeta({
   title: "Ecommerce Services: Shopify, WooCommerce & Ads | Amir Raza",
-  description: "Shopify & WooCommerce stores, Meta, Google and TikTok ads, CRO, ad creatives and ecommerce strategy. Price discussed on a free consultation.",
+  description: "Shopify & WooCommerce stores, Meta, Google and TikTok ads, Google Business Profile, CRO and creatives. Price discussed on a free consultation.",
   path: "/services",
-  keywords: ["Shopify store development Pakistan", "WooCommerce developer Pakistan", "Facebook ads manager Pakistan", "Instagram ads management", "Google Ads management Pakistan", "TikTok ads management Pakistan", "conversion rate optimization", "ecommerce consultant Karachi", "ad creatives design", "Amir Raza services"],
+  keywords: ["Shopify store development Pakistan", "WooCommerce developer Pakistan", "Facebook ads manager Pakistan", "Instagram ads management", "Google Ads management Pakistan", "TikTok ads management Pakistan", "Google Business Profile optimization", "Google My Business setup Pakistan", "local SEO Karachi", "conversion rate optimization", "ecommerce consultant Karachi", "ad creatives design", "Amir Raza services"],
 });
 
 type Service = { id: string; title: string; image: string; kicker: string; summary: string; includes: string[]; bestFor: string; proof?: { text: string; href: string; link: string } };
@@ -33,6 +33,10 @@ const services: Service[] = [
     summary: "Search, Shopping and Performance Max campaigns that reach customers when they are ready to buy.",
     includes: ["Keyword and competitor research", "Search, Shopping and Performance Max setup", "Merchant Center and product feed", "Conversion tracking with GA4", "Negative keywords and bid optimisation", "Monthly reporting and next steps"],
     bestFor: "Stores with search demand that want high-intent buyers." },
+  { id: "google-business-profile", title: "Google Business Profile Setup & Optimization", image: "google-business-profile", kicker: "Local SEO",
+    summary: "Customers are searching on Google and Maps. A complete, optimised profile makes sure they find you, trust you and contact you.",
+    includes: ["Profile setup and verification support", "Categories, services and business description", "Photos, videos and branded cover", "Google posts and offers", "Review strategy and reply templates", "Website, WhatsApp and call buttons linked"],
+    bestFor: "Local businesses and brands that want to appear on Google Search and Maps when customers search nearby." },
   { id: "tiktok-ads", title: "TikTok Ads Management", image: "tiktok-ads", kicker: "Performance marketing",
     summary: "Native-feeling TikTok ads that stop the scroll and turn attention into orders.",
     includes: ["TikTok Pixel and events setup", "Campaign and audience structure", "Hook-first creative direction", "Spark Ads and UGC-style testing", "Scaling winning ads", "Performance tracking and reports"],
@@ -52,7 +56,7 @@ const services: Service[] = [
     bestFor: "Founders who need direction before investing in a store or ads." },
 ];
 
-const shortNames: Record<string, string> = { shopify: "Shopify Stores", woocommerce: "WooCommerce", "meta-ads": "Facebook & Instagram Ads", "google-ads": "Google Ads", "tiktok-ads": "TikTok Ads", cro: "Landing Page & CRO", creatives: "Ad Creatives & Branding", strategy: "E-commerce Strategy" };
+const shortNames: Record<string, string> = { shopify: "Shopify Stores", woocommerce: "WooCommerce", "meta-ads": "Facebook & Instagram Ads", "google-ads": "Google Ads", "google-business-profile": "Google Business Profile", "tiktok-ads": "TikTok Ads", cro: "Landing Page & CRO", creatives: "Ad Creatives & Branding", strategy: "E-commerce Strategy" };
 
 const steps = [
   ["Free consultation", "We talk about your business, goals and current numbers."],
@@ -111,7 +115,7 @@ export default function Services() {
           <div className="svc-foot"><span className="svc-price"><b>Price:</b> discussed on a free call</span><a className="button button-primary button-small" href={waLink(`Hi Amir, I'm interested in your ${s.title} service. Can we discuss it?`)}>Discuss this service <span aria-hidden="true">→</span></a></div>
         </div>
       </article>)}
-      <article className="svc-daraz"><div><span className="eyebrow">09 · Marketplace</span><h2>Daraz Store Management</h2><p>Listings, keyword-optimised titles, campaigns and daily store operations on Daraz.</p></div><Link prefetch={false} className="button button-light button-outline" href="/daraz-management">View Daraz service →</Link></article>
+      <article className="svc-daraz"><div><span className="eyebrow">10 · Marketplace</span><h2>Daraz Store Management</h2><p>Listings, keyword-optimised titles, campaigns and daily store operations on Daraz.</p></div><Link prefetch={false} className="button button-light button-outline" href="/daraz-management">View Daraz service →</Link></article>
     </div></section>
 
     <section className="section soft svc-process"><div className="shell">

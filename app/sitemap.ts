@@ -7,7 +7,7 @@ const lastModified = new Date("2026-11-23");
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, lastModified, changeFrequency: "weekly", priority: 1, images: [`${siteUrl}/images/amir-raza.webp`] },
-    { url: `${siteUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9, images: ["shopify", "woocommerce", "meta-ads", "google-ads", "tiktok-ads", "landing-page-cro", "ad-creatives", "ecommerce-strategy"].map((i) => `${siteUrl}/images/services/${i}.webp`) },
+    { url: `${siteUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9, images: ["shopify", "woocommerce", "meta-ads", "google-ads", "tiktok-ads", "google-business-profile", "landing-page-cro", "ad-creatives", "ecommerce-strategy"].map((i) => `${siteUrl}/images/services/${i}.webp`) },
     { url: `${siteUrl}/portfolio`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/case-studies`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/results`, lastModified, changeFrequency: "weekly", priority: 0.8 },
