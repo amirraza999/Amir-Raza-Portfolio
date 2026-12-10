@@ -1841,3 +1841,12 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
   .cs-quote{padding:24px 20px}
   .case-hero h1.cs-headline{letter-spacing:-1.2px}
 }
+
+/* Reviews hero proof cards: fit three cards on small phones */
+@media(max-width:640px){
+  .rv-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rv-proof>div{min-width:0;padding:12px 10px;gap:4px}
+  .rv-proof b{font-size:19px}
+  .rv-proof>div:first-child b{font-size:13px;letter-spacing:0;white-space:nowrap}
+  .rv-proof span{font-size:12px;line-height:1.35}
+}
