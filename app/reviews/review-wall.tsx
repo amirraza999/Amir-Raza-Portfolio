@@ -15,6 +15,20 @@ function Video({ media, name }: { media: Extract<NonNullable<Review["media"]>, {
   const [playing, setPlaying] = useState(false);
   const poster = cdn(media.poster) ?? (media.youtube ? `https://i.ytimg.com/vi/${media.youtube}/hqdefault.jpg` : undefined);
   const label = media.title ?? `${name} video review`;
+  const portrait = media.orientation === "portrait";
+  if (portrait) {
+    return <div className="rw-video-stage">
+      <div className="rw-phone">
+        {playing
+          ? <video src={media.src} poster={poster} controls autoPlay playsInline preload="none" />
+          : <button type="button" className="rw-phone-poster" onClick={() => setPlaying(true)} aria-label={`Play ${label}`}>
+              {poster ? <img src={poster} alt="" loading="lazy" decoding="async" /> : <span className="rw-video-fallback" />}
+              <span className="rw-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+            </button>}
+      </div>
+      <span className="rw-badge">Video review</span>
+    </div>;
+  }
   if (playing) {
     return <div className="rw-video">{media.youtube
       ? <iframe src={`https://www.youtube-nocookie.com/embed/${media.youtube}?autoplay=1&rel=0`} title={label} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
@@ -33,8 +47,8 @@ function Card({ review }: { review: Review }) {
     {m?.type === "video" && <Video media={m} name={review.name} />}
     {m?.type === "image" && <figure className="rw-photo"><img src={cdn(m.src)} alt={m.alt} loading="lazy" decoding="async" /></figure>}
     <div className="rw-body">
-      <div className="rw-top"><Stars rating={review.rating} />{review.source && <span className="rw-source">{review.source}</span>}</div>
-      <blockquote>“{review.quote}”</blockquote>
+      {(review.rating || review.source) && <div className="rw-top">{review.rating ? <Stars rating={review.rating} /> : <span />}{review.source && <span className="rw-source">{review.source}</span>}</div>}
+      {review.quote ? <blockquote>“{review.quote}”</blockquote> : review.summary ? <p className="rw-summary">{review.summary}</p> : null}
       <div className="rw-client">
         <span className="review-avatar" aria-hidden="true">{review.initials}</span>
         <div><h3>{review.name}</h3><p>{review.role}</p></div>
@@ -60,6 +74,6 @@ export default function ReviewWall({ reviews }: { reviews: Review[] }) {
     {visibleTabs.length > 2 && <div className="filter-row rw-filters" role="group" aria-label="Filter reviews">
       {visibleTabs.map(([k, label]) => <button key={k} type="button" className={filter === k ? "active" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label} <span>{counts[k]}</span></button>)}
     </div>}
-    <div className="rw-grid">{shown.map((r) => <Card key={r.name + r.quote.slice(0, 12)} review={r} />)}</div>
+    <div className="rw-grid">{shown.map((r) => <Card key={r.name + (r.quote ?? r.summary ?? "").slice(0, 12)} review={r} />)}</div>
   </div>;
 }

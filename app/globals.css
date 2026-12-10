@@ -1850,3 +1850,13 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
   .rv-proof>div:first-child b{font-size:13px;letter-spacing:0;white-space:nowrap}
   .rv-proof span{font-size:12px;line-height:1.35}
 }
+
+/* Portrait video reviews in a phone frame */
+.rw-video-stage{position:relative;display:grid;place-items:center;padding:26px 0 22px;background:radial-gradient(120% 90% at 50% 0%,#3b1d78 0%,#17131d 70%)}
+.rw-phone{position:relative;width:min(220px,62%);aspect-ratio:3/5;border:7px solid #0c0a10;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 24px 50px #0008,0 0 0 1px #ffffff1a}
+.rw-phone::before{content:"";position:absolute;z-index:2;top:6px;left:50%;width:34%;height:14px;transform:translateX(-50%);border-radius:10px;background:#0c0a10;pointer-events:none}
+.rw-phone video,.rw-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.rw-phone-poster{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}
+.rw-phone-poster:hover .rw-play{transform:translate(-50%,-50%) scale(1.08)}
+.rw-video-stage .rw-badge{left:14px;top:14px}
+.rw-summary{margin:14px 0 18px;font-size:14.5px;line-height:1.6;color:var(--muted)}

@@ -6,14 +6,18 @@
 
 export type ReviewMedia =
   | { type: "image"; src: string; alt: string }
-  | { type: "video"; youtube?: string; src?: string; poster?: string; title?: string };
+  | { type: "video"; youtube?: string; src?: string; poster?: string; title?: string; orientation?: "portrait" | "landscape" };
 
 export type Review = {
   name: string;
   role: string;
   initials: string;
-  quote: string;
-  rating: number;
+  /** The client's own words. Leave out when there is no approved written quote. */
+  quote?: string;
+  /** Plain description of a video review (not presented as a quote). */
+  summary?: string;
+  /** Star rating only when the client gave one. */
+  rating?: number;
   media?: ReviewMedia;
   caseStudy?: string;
   source?: "Google" | "WhatsApp" | "Email" | "Client";
@@ -24,6 +28,9 @@ export const googleReviewUrl = "https://search.google.com/local/writereview?plac
 export const googleMapsUrl = "https://www.google.com/maps/place/?q=place_id:ChIJhaf5HKTFlYcRx8az6AGTklE";
 
 export const reviews: Review[] = [
+  { initials: "MM", name: "Maaz Mirza", role: "Gentlook · Men’s accessories Shopify store", source: "Client",
+    summary: "Maaz walks through the Gentlook store: the homepage, best-selling products, the Collar Fit product page and the checkout.",
+    media: { type: "video", src: "/videos/gentlook-maaz-mirza.mp4", poster: "/images/reviews/gentlook-maaz-mirza.webp", title: "Maaz Mirza, Gentlook – video review", orientation: "portrait" } },
   { initials: "HE", name: "HUK Enterprises", role: "Social Media Marketing Client", rating: 5, quote: "Consistent engagement, real customers — our DMs were flooded with orders within 2 months." },
   { initials: "IM", name: "Infinite Mart PK", role: "Graphic Design & Ads Client", rating: 5, caseStudy: "infinitemart", quote: "Sharp, on-brand creatives that actually worked — our CTR jumped right after switching to his designs." },
   { initials: "HA", name: "HairAgain International", role: "Shopify Store Client", rating: 5, caseStudy: "hairagain", quote: "Store built from scratch and generating sales since day one. Best investment we made." },

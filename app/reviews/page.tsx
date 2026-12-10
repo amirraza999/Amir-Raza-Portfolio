@@ -23,7 +23,7 @@ export default function ReviewsPage() {
       <h1>Real brands.<br /><em>Real words.</em></h1>
       <p>What ecommerce founders say after working together on their stores, ads and creative. Every review comes from a real client.</p>
       <div className="rv-proof">
-        <div><b>★★★★★</b><span>{reviews.length} client reviews</span></div>
+        <div><b>★★★★★</b><span>{reviews.filter((r) => r.rating === 5).length} five-star reviews</span></div>
         <div><b>30</b><span>stores built</span></div>
         <div><b>{verifiedPerformance.averageRoas}</b><span>average ROAS</span></div>
       </div>
