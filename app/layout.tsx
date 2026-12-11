@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { cdnFallbackScript } from "./asset";
-import { GTM_ID, trackingScript } from "./analytics";
+import { GTM_ID, revealScript, trackingScript } from "./analytics";
 import "./globals.css";
 
 const satoshi = localFont({src: [{path: "./fonts/Satoshi-400.woff2", weight: "400"}, {path: "./fonts/Satoshi-500.woff2", weight: "500"}, {path: "./fonts/Satoshi-700.woff2", weight: "700"}, {path: "./fonts/Satoshi-900.woff2", weight: "900"}], display: "swap", variable: "--font-satoshi"});
@@ -122,6 +122,7 @@ export default function RootLayout({
     <html lang="en" className={satoshi.variable} data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: trackingScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         {GTM_ID && <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}</Script>}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
         <script dangerouslySetInnerHTML={{ __html: cdnFallbackScript }} />

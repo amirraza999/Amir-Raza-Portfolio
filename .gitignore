@@ -42,3 +42,7 @@ next-env.d.ts
 /work/
 
 *.tsbuildinfo
+
+# Local Claude skills (not part of the website)
+/.claude/skills/
+/skills-lock.json

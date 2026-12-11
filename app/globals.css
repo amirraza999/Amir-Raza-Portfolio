@@ -1861,3 +1861,34 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
 .rw-video-stage .rw-badge{left:14px;top:14px}
 .rw-summary{margin:14px 0 18px;font-size:14.5px;line-height:1.6;color:var(--muted)}
 .rw-phone{box-sizing:content-box;aspect-ratio:9/20;width:min(190px,52%)}
+
+/* ===== Design skills pass (Frontend Design, Emil Kowalski, choreography) — no colour changes ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+
+/* Labels: sentence case instead of tracked-out ALL CAPS */
+.eyebrow{text-transform:none;letter-spacing:.1px;font-size:13.5px;font-weight:700}
+
+/* Buttons: exact properties, press feedback everywhere, lift only with a real mouse */
+.button{transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease,color 200ms ease,border-color 200ms ease}
+.button:hover,.rw-card:hover,.social-link:hover{transform:none}
+.button:active{transform:scale(.97)}
+.filter-row button,.svc-jump a,.dp-link,.theme-toggle,.rw-phone-poster .rw-play{transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+.filter-row button:active,.svc-jump a:active,.dp-link:active,.theme-toggle:active{transform:scale(.96)}
+.rw-card{transition:transform 220ms var(--ease-out),box-shadow 220ms ease}
+.social-link{transition:transform 160ms var(--ease-out),color 200ms ease}
+@media(hover:hover) and (pointer:fine){
+  .button:hover{transform:translateY(-2px)}
+  .button:active{transform:translateY(0) scale(.97)}
+  .rw-card:hover{transform:translateY(-3px)}
+  .social-link:hover{transform:translateX(3px)}
+}
+
+/* Grid entrance (set up by revealScript) */
+@media(prefers-reduced-motion:no-preference){
+  [data-rv="wait"]>[data-rv-item]{opacity:0;transform:translateY(12px)}
+  [data-rv="in"]>[data-rv-item]{opacity:1;transform:none;transition:opacity 480ms var(--ease-out) var(--rv-d,0ms),transform 480ms var(--ease-out) var(--rv-d,0ms)}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-rv="wait"]>[data-rv-item]{opacity:0}
+  [data-rv="in"]>[data-rv-item]{opacity:1}
+}

@@ -105,7 +105,7 @@ export default function Services() {
       {services.map((s, i) => <article className={`svc-item${i % 2 ? " flip" : ""}`} id={s.id} key={s.id}>
         <div className="svc-media"><img src={cdn(`/images/services/${s.image}.webp`)} alt={`${s.title} by Amir Raza`} width={800} height={800} loading={i < 2 ? "eager" : "lazy"} decoding="async" /></div>
         <div className="svc-copy">
-          <span className="eyebrow">{String(i + 1).padStart(2, "0")} · {s.kicker}</span>
+          <span className="eyebrow">{s.kicker}</span>
           <h2>{s.title}</h2>
           <p className="svc-summary">{s.summary}</p>
           <h3>What’s included</h3>
@@ -115,7 +115,7 @@ export default function Services() {
           <div className="svc-foot"><span className="svc-price"><b>Price:</b> discussed on a free call</span><a className="button button-primary button-small" href={waLink(`Hi Amir, I'm interested in your ${s.title} service. Can we discuss it?`)}>Discuss this service <span aria-hidden="true">→</span></a></div>
         </div>
       </article>)}
-      <article className="svc-daraz"><div><span className="eyebrow">10 · Marketplace</span><h2>Daraz Store Management</h2><p>Listings, keyword-optimised titles, campaigns and daily store operations on Daraz.</p></div><Link prefetch={false} className="button button-light button-outline" href="/daraz-management">View Daraz service →</Link></article>
+      <article className="svc-daraz"><div><span className="eyebrow">Marketplace</span><h2>Daraz Store Management</h2><p>Listings, keyword-optimised titles, campaigns and daily store operations on Daraz.</p></div><Link prefetch={false} className="button button-light button-outline" href="/daraz-management">View Daraz service →</Link></article>
     </div></section>
 
     <section className="section soft svc-process"><div className="shell">
