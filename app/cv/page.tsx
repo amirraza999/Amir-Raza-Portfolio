@@ -148,7 +148,7 @@ const personSchema = {
     alumniOf: { "@type": "CollegeOrUniversity", name: "University of Karachi" },
     knowsLanguage: ["English", "Urdu"],
     knowsAbout: ["Conversion Rate Optimization", "Shopify", "Meta Ads", "Google Ads", "TikTok Ads", "GA4", "A/B Testing", "Daraz", "Ecommerce"],
-    sameAs: [linkedin, "https://www.instagram.com/amirraza.me/", "https://www.facebook.com/amirraza.me/"],
+    sameAs: [linkedin, "https://www.instagram.com/amirraza.me/", "https://www.facebook.com/amirraza.me/", "https://www.threads.com/@amirraza.me"],
   },
 };
 

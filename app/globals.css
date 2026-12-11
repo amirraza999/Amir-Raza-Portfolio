@@ -1892,3 +1892,4 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
   [data-rv="wait"]>[data-rv-item]{opacity:0}
   [data-rv="in"]>[data-rv-item]{opacity:1}
 }
+.social-icon.threads{background:#101010;box-shadow:inset 0 0 0 1px #ffffff40}
