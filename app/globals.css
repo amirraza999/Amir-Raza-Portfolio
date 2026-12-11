@@ -1893,3 +1893,22 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
   [data-rv="in"]>[data-rv-item]{opacity:1}
 }
 .social-icon.threads{background:#101010;box-shadow:inset 0 0 0 1px #ffffff40}
+
+/* Dot navigation (site-wide): compact, no borders, active pill fills with the autoplay timer */
+.carousel-dots,.review-dots{gap:0;min-height:24px;margin-top:22px}
+.carousel-dots button,.review-dots button{position:relative;width:14px;height:24px;border-radius:6px;transition:width 320ms var(--ease-out)}
+.carousel-dots button::before,.review-dots button::before{width:6px;height:6px;border:0;background:#c9c3d1;transition:width 320ms var(--ease-out),background-color 200ms ease,transform 160ms var(--ease-out)}
+.carousel-dots button.active,.review-dots button.active{width:36px}
+.carousel-dots button.active::before,.review-dots button.active::before{width:28px;background:var(--purple-fill)}
+.carousel-dots button:active::before,.review-dots button:active::before{transform:scale(.85)}
+.carousel-dots.is-autoplay button.active::before{background:linear-gradient(var(--purple-fill),var(--purple-fill)) left/0% 100% no-repeat,#d9cdf5;animation:dotFill 4500ms linear forwards}
+@keyframes dotFill{to{background-size:100% 100%}}
+@media(hover:hover) and (pointer:fine){
+  .carousel-dots button,.review-dots button{width:13px}
+  .carousel-dots button.active,.review-dots button.active{width:34px}
+  .carousel-dots button:not(.active):hover::before,.review-dots button:not(.active):hover::before{background:#9c95a8;transform:scale(1.25)}
+}
+@media(prefers-reduced-motion:reduce){.carousel-dots.is-autoplay button.active::before{animation:none;background:var(--purple-fill)}}
+html[data-theme="dark"] .carousel-dots button::before,html[data-theme="dark"] .review-dots button::before{background:#4f485c}
+html[data-theme="dark"] .carousel-dots button.active::before,html[data-theme="dark"] .review-dots button.active::before{background:var(--purple)}
+html[data-theme="dark"] .carousel-dots.is-autoplay button.active::before{background:linear-gradient(var(--purple),var(--purple)) left/0% 100% no-repeat,#3a2d5c}

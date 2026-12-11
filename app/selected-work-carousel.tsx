@@ -77,7 +77,7 @@ export default function SelectedWorkCarousel({children}:{children:ReactNode}){
     <button className="carousel-arrow carousel-arrow-right" type="button" aria-label="Next projects" onClick={()=>goTo(active+1)} disabled={active===positions.length-1}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </button>
-    <div className="carousel-dots" role="group" aria-label="Choose project group">
+    <div className={`carousel-dots${!paused&&positions.length>1?" is-autoplay":""}`} role="group" aria-label="Choose project group">
       {positions.map((_,index)=><button key={index} type="button" className={index===active?"active":""} aria-label={`Show project group ${index+1}`} aria-current={index===active?"true":undefined} onClick={()=>goTo(index)}/>) }
     </div>
   </div>;
