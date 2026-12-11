@@ -5,7 +5,7 @@ import { projects, verifiedPerformance, whatsapp } from "../data";
 import MailtoLink from "../mailto-link";
 import PrintButton from "./print-button";
 
-const email = "amirraza960@outlook.com";
+const email = "contact@amirraza.com";
 const linkedin = "https://www.linkedin.com/in/iamamirraza";
 const title = "Shopify CRO & Performance Marketing Specialist";
 
@@ -28,7 +28,7 @@ const faqs = [
   { q: "What results has Amir Raza delivered?", a: `In Q4 2026 to date (${verifiedPerformance.period}) his Meta Ads campaigns produced ${verifiedPerformance.purchases} purchases at ${verifiedPerformance.averageRoas} average Purchase ROAS across seven ad accounts for six brands, with a peak of ${verifiedPerformance.highestRoas}, verified in Meta Ads Manager. He has worked on 30 ecommerce stores across 10+ industries, lifting conversion rates by 15% and AOV by 25%.` },
   { q: "What services does Amir Raza offer?", a: "Shopify store development and CRO audits, A/B testing, Meta, Google and TikTok ads management, GA4 and pixel tracking, upsell and bundle setup, and Daraz store management." },
   { q: "Which tools does Amir Raza use?", a: "GA4, Shopify Analytics, Meta Pixel, Hotjar, Microsoft Clarity, Meta Ads Manager, Google Ads, TikTok Ads, Shopify, WooCommerce, Daraz, WordPress, Canva, Photoshop and Illustrator." },
-  { q: "How can I hire Amir Raza?", a: "Message him on WhatsApp at +92 303 0786960, email amirraza960@outlook.com, or connect on LinkedIn at linkedin.com/in/iamamirraza. He is open to freelance projects and remote roles." },
+  { q: "How can I hire Amir Raza?", a: "Message him on WhatsApp at +92 303 0786960, email contact@amirraza.com, or connect on LinkedIn at linkedin.com/in/iamamirraza. He is open to freelance projects and remote roles." },
 ];
 
 const highlights = [
