@@ -99,6 +99,7 @@ const personSchema = {
       "https://www.instagram.com/amirraza.me/",
       "https://www.facebook.com/amirraza.me/",
       "https://www.threads.com/@amirraza.me",
+      "https://www.pinterest.com/iamamirraza",
     ],
   },
   sameAs: [
@@ -106,6 +107,7 @@ const personSchema = {
     "https://www.instagram.com/amirraza.me/",
     "https://www.facebook.com/amirraza.me/",
     "https://www.threads.com/@amirraza.me",
+    "https://www.pinterest.com/iamamirraza",
     "https://share.google/30YLIZf7WbFRDufaM",
   ],
   makesOffer: [
