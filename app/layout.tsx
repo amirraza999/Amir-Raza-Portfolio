@@ -10,6 +10,7 @@ const satoshi = localFont({src: [{path: "./fonts/Satoshi-400.woff2", weight: "40
 const siteUrl = "https://amirraza.me";
 
 export const metadata: Metadata = {
+  verification: { other: { "p:domain_verify": "370d967fe312cf1b3791c50b9e7bf7f5" } },
   metadataBase: new URL(siteUrl),
   title: { default: "Amir Raza | Shopify Expert & Meta Ads Specialist in Pakistan", template: "%s | Amir Raza" },
   description: "Shopify expert and Meta Ads specialist in Karachi: 6,369 verified purchases at 4.65X average ROAS and 30 stores built. Free consultation.",
