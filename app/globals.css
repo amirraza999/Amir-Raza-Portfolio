@@ -1918,3 +1918,21 @@ html[data-theme="dark"] .carousel-dots.is-autoplay button.active::before{backgro
   .cv-hero h1{letter-spacing:-1.4px;line-height:1.08}
   .cv-hero h1 em{display:block;margin-top:12px;font-size:clamp(23px,6.6vw,30px);line-height:1.22;letter-spacing:-.35px;text-wrap:balance}
 }
+
+/* Phone/tablet typography pass: no cramped letters, no overflow */
+.contact-grid>*,.contact-form>*{min-width:0;max-width:100%}
+.contact-form select{width:100%;min-width:0;text-overflow:ellipsis}
+.price b{letter-spacing:-1px}
+.rw-source{font-size:12px}
+@media(max-width:800px){
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-photo .mobile-hero-copy .mobile-h1,.hero-photo .mobile-hero-copy .mobile-h1 em{letter-spacing:-.03em}
+  .case-hero h1.cs-headline{letter-spacing:-.025em}
+  .svc-copy h2{letter-spacing:-.03em}
+  .cv-highlights b{letter-spacing:-.03em}
+}
+
+/* CV PDF: justified body copy, last line left-aligned */
+@media print{
+  .cv-block p,.cv-block li{text-align:justify;text-align-last:left;hyphens:manual}
+}
