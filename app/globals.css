@@ -1912,3 +1912,9 @@ html[data-theme="dark"] .cs-table td:nth-child(2){color:#b79bff}
 html[data-theme="dark"] .carousel-dots button::before,html[data-theme="dark"] .review-dots button::before{background:#4f485c}
 html[data-theme="dark"] .carousel-dots button.active::before,html[data-theme="dark"] .review-dots button.active::before{background:var(--purple)}
 html[data-theme="dark"] .carousel-dots.is-autoplay button.active::before{background:linear-gradient(var(--purple),var(--purple)) left/0% 100% no-repeat,#3a2d5c}
+
+/* CV headline on phones: readable spacing instead of the tight desktop tracking */
+@media(max-width:800px){
+  .cv-hero h1{letter-spacing:-1.4px;line-height:1.08}
+  .cv-hero h1 em{display:block;margin-top:12px;font-size:clamp(23px,6.6vw,30px);line-height:1.22;letter-spacing:-.35px;text-wrap:balance}
+}
