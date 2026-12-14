@@ -1,6 +1,8 @@
 // Google Tag Manager container ID (looks like "GTM-XXXXXXX"). Leave empty to switch GTM off.
 // The Meta Pixel itself is added inside GTM, not here.
 export const GTM_ID = "GTM-NFTDC9NZ";
+// Second container: Google Ads (AW-18635217889) only. GA4 and the Meta Pixel stay in GTM_ID, so nothing is counted twice.
+export const GTM_ADS_ID = "GTM-5TF45M7B";
 
 /**
  * Sends key actions to the GTM dataLayer so tags (Meta Pixel, GA4, Google Ads) can use them as triggers.
