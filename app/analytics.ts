@@ -13,12 +13,14 @@ export const GTM_ADS_ID = "GTM-5TF45M7B";
  *   google_review_click  "Leave a Google review"       → Pixel custom "ReviewClick"
  *   email_click          mailto link                   → Pixel "Contact"
  * Links that leave the page wait up to 600 ms for GTM to send the event before navigating.
+ * gtmAllDone: GTM calls eventCallback once per container, so navigation waits for every container, not just the first.
  */
 export const trackingScript = `window.dataLayer=window.dataLayer||[];
 (function(){
 function ready(){return !!(window.google_tag_manager)}
+window.gtmAllDone=function(go){var seen={};return function(id){seen[id]=1;if(Object.keys(window.google_tag_manager||{}).every(function(k){return k.indexOf("GTM-")!==0||seen[k]}))go()}};
 function push(ev,a,nav){var d={event:ev,link_text:(a.textContent||"").trim().slice(0,80),link_url:a.href,page_path:location.pathname};
-if(nav&&ready()){var done=false;var go=function(){if(!done){done=true;location.href=nav}};d.eventCallback=go;d.eventTimeout=600;window.dataLayer.push(d);setTimeout(go,700);return true}
+if(nav&&ready()){var done=false;var go=function(){if(!done){done=true;location.href=nav}};d.eventCallback=window.gtmAllDone(go);d.eventTimeout=600;window.dataLayer.push(d);setTimeout(go,700);return true}
 window.dataLayer.push(d);return false}
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";
 var sameTab=!a.target||a.target==="_self";var plain=!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0;

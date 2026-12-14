@@ -12,13 +12,13 @@ export default function ContactForm() {
     const details = String(values.get("details") ?? "").trim();
     const message = `Hi Amir! I’m ${name}.\n\nService: ${service}\n\nAbout my project: ${details}\n\n(Sent from amirraza.me)`;
     const url = waLink(message);
-    const w = window as unknown as { dataLayer?: Record<string, unknown>[]; google_tag_manager?: unknown };
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[]; google_tag_manager?: unknown; gtmAllDone?: (go: () => void) => (id?: string) => void };
     w.dataLayer = w.dataLayer || [];
     if (w.google_tag_manager) {
-      // Give GTM (Meta Pixel "Lead") a moment to send before leaving for WhatsApp.
+      // Give GTM (Meta Pixel "Lead", Google Ads conversion) a moment to send before leaving for WhatsApp.
       let done = false;
       const go = () => { if (!done) { done = true; window.location.href = url; } };
-      w.dataLayer.push({ event: "lead_form_submit", service, page_path: window.location.pathname, eventCallback: go, eventTimeout: 600 });
+      w.dataLayer.push({ event: "lead_form_submit", service, page_path: window.location.pathname, eventCallback: w.gtmAllDone ? w.gtmAllDone(go) : go, eventTimeout: 600 });
       setTimeout(go, 700);
     } else {
       w.dataLayer.push({ event: "lead_form_submit", service, page_path: window.location.pathname });
