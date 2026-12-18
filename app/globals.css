@@ -2018,3 +2018,7 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
   .wm-controls{margin-top:20px}
 }
 .wm-reviews .testimonial-card{min-height:214px}
+/* Selected work shows two projects at a time on tablet and desktop. */
+@media(min-width:601px){
+  .wm-group.home-featured-grid.project-grid>article{width:calc((100cqw - var(--wm-gap))/2)}
+}

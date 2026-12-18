@@ -34,7 +34,7 @@ export function projectThumbnail(project:Project){
 }
 
 /** Stores with a dedicated tablet capture; the rest show their desktop capture on the tablet. */
-const tabletShots = new Set(["reflete","aistore","autocrafte","barakahnaturals","hairagain","jaji","mysbarshop","rabbitsplanet","raraavis","uniqo","uniquestorehub","wombin","infinitemart"]);
+const tabletShots = new Set(["reflete","aistore","autocrafte","barakahnaturals","hairagain","jaji","mysbarshop","rabbitsplanet","raraavis","uniqo","uniquestorehub","wombin"]);
 
 export function projectScrollImages(project:Project){
   const desktop=cdn(`/images/scroll/${project.slug}-desktop.webp`);
