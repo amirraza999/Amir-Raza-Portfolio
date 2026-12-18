@@ -30,7 +30,7 @@ function ServiceIcon({name}:{name:string}){return <span className={`service-icon
 
 const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(f=>({"@type":"Question",name:f.question,acceptedAnswer:{"@type":"Answer",text:f.answer}}))};
 
-export default function Home(){const featured=projects.filter(p=>p.featured);return <PageShell>
+export default function Home(){const featured=projects.filter(p=>p.featured).sort((a,b)=>Number(b.slug==="aistore")-Number(a.slug==="aistore"));return <PageShell>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
   <PageSchema path="/" name="Amir Raza | Shopify Expert & Meta Ads Specialist in Pakistan" description="Shopify expert and Meta Ads specialist in Karachi helping ecommerce brands grow with conversion-focused stores and profitable ads." crumbs={[]} speakable={[".hero h1",".lead",".faq-list details>p"]}/>
   <section className="hero hero-photo"><HeroGraphic/><div className="shell hero-grid"><div className="hero-copy">
