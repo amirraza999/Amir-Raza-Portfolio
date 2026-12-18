@@ -2018,7 +2018,10 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
   .wm-controls{margin-top:20px}
 }
 .wm-reviews .testimonial-card{min-height:214px}
-/* Selected work shows two projects at a time on tablet and desktop. */
+/* Selected work: two rows on tablet and desktop, one row on phones. */
 @media(min-width:601px){
+  .wm-group.home-featured-grid.project-grid{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:36px var(--wm-gap)}
+}
+@media(min-width:601px) and (max-width:800px){
   .wm-group.home-featured-grid.project-grid>article{width:calc((100cqw - var(--wm-gap))/2)}
 }

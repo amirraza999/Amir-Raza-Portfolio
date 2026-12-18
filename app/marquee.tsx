@@ -68,7 +68,8 @@ export default function Marquee({children,label,item,groupClass}:{children:React
       moveFrame=requestAnimationFrame(tick);
       sync();
     };
-    const cardStep=()=>group.offsetWidth/group.children.length;
+    // Cards can be stacked in rows, so count columns rather than cards.
+    const cardStep=()=>group.offsetWidth/new Set(Array.from(group.children,card=>(card as HTMLElement).offsetLeft)).size;
 
     stepRef.current=direction=>{
       const step=cardStep(), current=getOffset()/step;
