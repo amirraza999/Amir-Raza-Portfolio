@@ -1683,8 +1683,6 @@ html[data-theme="dark"] .cv-num,html[data-theme="dark"] .cv-block p strong,html[
   .project-grid:not(.home-featured-grid){grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
   .project-grid:not(.home-featured-grid) .dp-desktop{border-width:4px;border-radius:9px}
   .project-grid:not(.home-featured-grid) .dp-phone{border-width:4px;border-radius:17px}
-  .project-grid:not(.home-featured-grid) .dp-browser-bar{height:19px;padding:0 7px;gap:7px}
-  .project-grid:not(.home-featured-grid) .dp-desktop .dp-viewport{height:calc(100% - 19px)}
   .project-grid:not(.home-featured-grid) .dp-name{font-size:19px}
   .project-grid:not(.home-featured-grid) .dp-link{width:36px;height:36px;font-size:19px}
 }
@@ -2025,3 +2023,6 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
 @media(min-width:601px) and (max-width:800px){
   .wm-group.home-featured-grid.project-grid>article{width:calc((100cqw - var(--wm-gap))/2)}
 }
+/* Device screens are always filled, even when a capture is shorter than the screen. */
+.dp-stage .dp-viewport{height:100%}
+.dp-stage .dp-viewport img{min-height:100%;object-fit:cover;object-position:top}
