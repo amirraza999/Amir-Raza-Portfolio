@@ -2016,9 +2016,11 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
   .wm-controls{margin-top:20px}
 }
 .wm-reviews .testimonial-card{min-height:214px}
-/* Selected work: two rows on tablet and desktop, one row on phones. */
+/* Selected work: two rows on tablet and desktop, one row on phones.
+   The grid below is the server-rendered state; the script then splits it into two tracks that drift apart (.wm-split). */
 @media(min-width:601px){
-  .wm-group.home-featured-grid.project-grid{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:36px var(--wm-gap)}
+  .wm-viewport.wm-split{display:flex;flex-direction:column;align-items:flex-start;gap:36px}
+  .wm-viewport:not(.wm-split) .wm-group.home-featured-grid.project-grid{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:36px var(--wm-gap)}
 }
 @media(min-width:601px) and (max-width:800px){
   .wm-group.home-featured-grid.project-grid>article{width:calc((100cqw - var(--wm-gap))/2)}
