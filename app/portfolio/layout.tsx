@@ -3,8 +3,8 @@ import { projects } from "../data";
 import { JsonLd, PageSchema, pageMeta } from "../seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Shopify Portfolio: 28 Ecommerce Store Projects | Amir Raza",
-  description: "28 Shopify and ecommerce store projects by Amir Raza across beauty, fashion, electronics, home and general retail in Pakistan, the UAE and worldwide.",
+  title: "Shopify Portfolio: 29 Ecommerce Store Projects | Amir Raza",
+  description: "29 Shopify and ecommerce store projects by Amir Raza across beauty, fashion, electronics, home and general retail in Pakistan, the UAE and worldwide.",
   path: "/portfolio",
   keywords: ["Shopify portfolio Pakistan", "Shopify store examples", "ecommerce website designer Karachi", "Amir Raza portfolio"],
 });
@@ -14,7 +14,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", "@id": "ht
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
   return <>
-    <PageSchema type="CollectionPage" path="/portfolio" name="Shopify portfolio by Amir Raza" description="28 Shopify and ecommerce storefront projects across industries." crumbs={[["Portfolio", "/portfolio"]]} speakable={[".page-hero h1", ".page-hero p"]} extra={{ mainEntity: { "@id": "https://amirraza.me/portfolio#projects" } }} />
+    <PageSchema type="CollectionPage" path="/portfolio" name="Shopify portfolio by Amir Raza" description="29 Shopify and ecommerce storefront projects across industries." crumbs={[["Portfolio", "/portfolio"]]} speakable={[".page-hero h1", ".page-hero p"]} extra={{ mainEntity: { "@id": "https://amirraza.me/portfolio#projects" } }} />
     <JsonLd data={list} />
     {children}
   </>;

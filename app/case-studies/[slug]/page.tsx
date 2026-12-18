@@ -23,6 +23,13 @@ function headline(name:string,d:Detail){
   return {h1:`${name}: ${first.value} ${first.label}`,sub:null};
 }
 
+const buildTakeaways=[
+  ["Structure decides how big a catalogue feels.","Clear departments, brand paths and deal sections let shoppers reach the right product in a few taps, even when the range is large."],
+  ["A second language needs its own layout, not just translation.","Right-to-left stores need mirrored navigation, sliders, icons and typography so Arabic shoppers get the same quality as English ones."],
+  ["Trust signals belong next to the buy button.","Warranty, delivery times, cash on delivery and pay-later options answer doubts at the moment the shopper decides."],
+  ["Custom development fits the business, not the theme.","Building to the client's own requirements avoids workarounds and keeps the store fast as features grow."],
+  ["Mobile speed is part of the design.","Light product cards, sized images and fewer scripts keep a heavy electronics catalogue quick on phones."],
+];
 const takeaways=[
   ["A store built to convert makes every ad rupee work harder.","Paid traffic only pays back when product pages, offers and checkout remove doubt instead of adding it."],
   ["Creative and offers decide ad performance as much as targeting.","Testing angles, visuals and offers is usually where the biggest swings in cost per purchase come from."],
@@ -68,7 +75,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
       <h1 className={detail.metricsPeriod?"cs-headline":undefined}>{h1}</h1>
       <p>{detail.intro}</p>
       {!project.offline&&<a className="case-live-link" href={`https://${project.domain}/`} target="_blank" rel="noopener noreferrer">Visit live store <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
-      {detail.metricsPeriod&&<><div className="case-metrics">{detail.metrics.map(m=><div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>)}</div><p className="case-period">Source: Meta Ads Manager · purchase-only · {detail.metricsPeriod}</p></>}
+      <div className="case-metrics">{detail.metrics.map(m=><div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>)}</div>{detail.metricsPeriod&&<p className="case-period">Source: Meta Ads Manager · purchase-only · {detail.metricsPeriod}</p>}
     </div></section>
 
     {/* 2. At-a-glance snapshot */}
@@ -111,7 +118,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
     {/* 9. Key takeaways */}
     <section className="section soft cs-takeaways"><div className="shell">
       <div className="section-head"><div><span className="eyebrow">Key takeaways</span><h2>Lessons for<br/><em>your store.</em></h2></div></div>
-      <ul className="cs-lessons">{takeaways.map(([t,d])=><li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+      <ul className="cs-lessons">{((detail.metricsPeriod||services.some(s=>/ads/i.test(s)))?takeaways:buildTakeaways.filter(([t])=>!/language/.test(t)||(detail.services??[]).some(s=>/RTL/.test(s)))).map(([t,d])=><li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
     </div></section>
 
     {/* 10. Call to action */}

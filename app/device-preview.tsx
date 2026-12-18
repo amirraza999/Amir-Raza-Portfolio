@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-type Kind = "desktop" | "phone";
+type Kind = "desktop" | "tablet" | "phone";
 
 function ScrollDevice({kind, src, title, alt, loading, onOpen}:{kind:Kind; src:string; title:string; alt:string; loading:"eager"|"lazy"; onOpen?:()=>void}){
   const openRef=useRef(onOpen);
@@ -33,7 +33,7 @@ function ScrollDevice({kind, src, title, alt, loading, onOpen}:{kind:Kind; src:s
       }
       returnAnimation?.cancel();
       returnAnimation=null;
-      const distance=Math.max(0,image.getBoundingClientRect().height-viewport.clientHeight);
+      const distance=Math.max(0,image.offsetHeight-viewport.clientHeight);
       if(distance<=0) return;
       const duration=Math.min(24000,Math.max(7000,distance/65*1000));
       scrollAnimation=image.animate([{transform:"translateY(0)"},{transform:`translateY(-${distance}px)`}],{duration,easing:"linear",fill:"forwards"});
@@ -84,20 +84,20 @@ function ScrollDevice({kind, src, title, alt, loading, onOpen}:{kind:Kind; src:s
     };
   },[]);
 
-  return <button ref={deviceRef} type="button" className={`dp-device dp-${kind}`} aria-label={`Scroll ${title} ${kind==="phone"?"mobile":"desktop"} preview`} aria-pressed="false">
-    {kind==="desktop"
-      ?<span className="dp-browser-bar"><span className="dp-browser-dots" aria-hidden="true"><i/><i/><i/></span><span className="dp-browser-title" aria-hidden="true">{title}</span></span>
-      :<span className="dp-notch" aria-hidden="true"/>}
+  return <button ref={deviceRef} type="button" className={`dp-device dp-${kind}`} aria-label={`Scroll ${title} ${kind==="phone"?"mobile":kind} preview`} aria-pressed="false">
+    {kind==="phone"&&<span className="dp-notch" aria-hidden="true"/>}
     <span ref={viewportRef} className="dp-viewport"><img ref={imageRef} src={src} alt={alt} loading={loading} decoding="async"/></span>
     {kind==="phone"&&<span className="dp-home-indicator" aria-hidden="true"/>}
   </button>;
 }
 
-export default function DevicePreview({name, desktop, mobile, loading="lazy", size="card", href, external=false}:{name:string; desktop:string; mobile:string; loading?:"eager"|"lazy"; size?:"card"|"large"; href?:string; external?:boolean}){
+export default function DevicePreview({name, desktop, tablet, mobile, loading="lazy", size="card", href, external=false}:{name:string; desktop:string; tablet?:string; mobile:string; loading?:"eager"|"lazy"; size?:"card"|"large"; href?:string; external?:boolean}){
   const router=useRouter();
   const open=href?()=>{if(external) window.open(href,"_blank","noopener,noreferrer"); else router.push(href);}:undefined;
   return <div className={`dp-stage dp-size-${size}`}>
+    <span className="dp-laptop" aria-hidden="true"><span className="dp-laptop-base"/></span>
     <ScrollDevice kind="desktop" src={desktop} title={name} alt={`${name} desktop website screenshot`} loading={loading} onOpen={open}/>
+    <ScrollDevice kind="tablet" src={tablet||desktop} title={name} alt={`${name} tablet website screenshot`} loading={loading} onOpen={open}/>
     <ScrollDevice kind="phone" src={mobile} title={name} alt={`${name} mobile website screenshot`} loading={loading} onOpen={open}/>
   </div>;
 }

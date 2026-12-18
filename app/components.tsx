@@ -19,7 +19,7 @@ export function PageShell({children}:{children:React.ReactNode}){return <main><H
 export function PageHero({kicker,title,accent,copy}:{kicker:string;title:string;accent:string;copy:string}){return <section className="page-hero"><div className="shell"><span className="eyebrow">{kicker}</span><h1>{title}<br/><em>{accent}</em></h1><p>{copy}</p></div></section>}
 export function ProjectPreview({project,loading="lazy",size="card",href,external=false}:{project:Project;loading?:"eager"|"lazy";size?:"card"|"large";href?:string;external?:boolean}){
   const images=projectScrollImages(project);
-  return <DevicePreview name={project.name} desktop={images.desktop} mobile={images.mobile} loading={loading} size={size} href={href} external={external}/>;
+  return <DevicePreview name={project.name} desktop={images.desktop} tablet={images.tablet} mobile={images.mobile} loading={loading} size={size} href={href} external={external}/>;
 }
 export function ProjectCard({project,index=0}:{project:Project;index?:number}){
   const isExternal=!project.caseStudy;

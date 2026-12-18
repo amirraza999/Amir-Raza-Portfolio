@@ -1937,3 +1937,37 @@ html[data-theme="dark"] .carousel-dots.is-autoplay button.active::before{backgro
 @media print{
   .cv-block p,.cv-block li{text-align:justify;text-align-last:left;hyphens:manual}
 }
+
+/* Portfolio preview: laptop + tablet + phone scene. Sizes are % of the card and borders use container units, so it scales with any card width. */
+.dp-stage{container-type:inline-size;aspect-ratio:1.2;background:#ebe6df;border-color:#e2dcd3}
+.dp-stage::before{display:none}
+.dp-device{border-color:#1f1a17;background:#fff}
+.dp-desktop{left:12%;top:7%;width:76%;height:55%;border:clamp(4px,1.6cqw,10px) solid #1f1a17;border-radius:clamp(6px,1.6cqw,12px) clamp(6px,1.6cqw,12px) 2px 2px;box-shadow:none}
+.dp-desktop .dp-viewport{height:100%}
+.dp-laptop{position:absolute;left:7%;top:7%;width:86%;height:58.5%;pointer-events:none;filter:drop-shadow(0 2.4cqw 2.6cqw #3a2a1a2e)}
+.dp-laptop-base{position:absolute;left:0;bottom:0;width:100%;height:4.6%;background:#1f1a17;border-radius:0 0 1.4cqw 1.4cqw}
+.dp-laptop-base::after{content:"";position:absolute;left:43%;top:0;width:14%;height:45%;background:#4a403a;border-radius:0 0 1cqw 1cqw}
+.dp-tablet{right:3.5%;top:34%;width:30%;height:58%;z-index:2;border:clamp(4px,1.3cqw,9px) solid #1f1a17;border-radius:clamp(10px,3cqw,22px);transform:rotate(7deg);box-shadow:0 2.4cqw 3.4cqw #3a2a1a40}
+.dp-tablet .dp-viewport{border-radius:clamp(6px,1.8cqw,13px)}
+.dp-phone{left:4%;right:auto;top:40%;bottom:auto;width:20%;height:53%;z-index:3;border:clamp(3px,1.1cqw,7px) solid #1f1a17;border-radius:clamp(12px,3.6cqw,26px);transform:rotate(-8deg);box-shadow:0 2.4cqw 3.4cqw #3a2a1a48}
+.dp-phone .dp-viewport{border-radius:clamp(9px,2.6cqw,19px)}
+.dp-notch{background:#1f1a17;height:clamp(5px,1.5cqw,10px);border-radius:0 0 1.2cqw 1.2cqw}
+.dp-home-indicator{background:#1f1a17;height:clamp(2px,.5cqw,4px)}
+.dp-device:hover{border-color:#1f1a17}
+.dp-device:focus-visible{outline:3px solid #8b5cf6;outline-offset:3px}
+.dp-size-large{aspect-ratio:1.45;max-width:1000px}
+.dp-size-large .dp-desktop{left:17%;width:66%;height:58%}
+.dp-size-large .dp-laptop{left:13%;width:74%;height:61.5%}
+.dp-size-large .dp-tablet{right:7%;width:24%}
+.dp-size-large .dp-phone{left:8%;width:16%}
+@media(max-width:800px){
+  .dp-stage{aspect-ratio:1.2}
+  .dp-desktop{left:12%;top:7%;width:76%;height:55%}
+  .dp-phone{left:4%;width:20%;border-radius:clamp(12px,3.6cqw,26px)}
+  .dp-size-large{aspect-ratio:1.2}
+}
+html[data-theme="dark"] .dp-stage{background:#221d1a;border-color:#2e2824}
+html[data-theme="dark"] .dp-device{border-color:#0d0b0a}
+html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[data-theme="dark"] .dp-home-indicator{background:#0d0b0a}
+.project-grid:not(.home-featured-grid) .dp-desktop{border-width:clamp(4px,1.6cqw,10px);border-radius:clamp(6px,1.6cqw,12px) clamp(6px,1.6cqw,12px) 2px 2px}
+.project-grid:not(.home-featured-grid) .dp-phone{border-width:clamp(3px,1.1cqw,7px);border-radius:clamp(12px,3.6cqw,26px)}
