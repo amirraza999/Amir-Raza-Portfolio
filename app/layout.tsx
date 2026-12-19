@@ -8,6 +8,14 @@ import "./globals.css";
 const satoshi = localFont({src: [{path: "./fonts/Satoshi-400.woff2", weight: "400"}, {path: "./fonts/Satoshi-500.woff2", weight: "500"}, {path: "./fonts/Satoshi-700.woff2", weight: "700"}, {path: "./fonts/Satoshi-900.woff2", weight: "900"}], display: "swap", variable: "--font-satoshi"});
 
 const siteUrl = "https://amirraza.me";
+const shareTitle = "Amir Raza | Shopify & Performance Marketing";
+const shareDescription = "Shopify store design, Meta, Google and TikTok Ads, and conversion optimization for ecommerce brands. Book a free strategy call.";
+const shareImage = {
+  url: "/og/amir-raza-brand-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Amir Raza, Shopify and performance marketing specialist, on a white and lavender background.",
+};
 
 export const metadata: Metadata = {
   verification: { other: { "p:domain_verify": "370d967fe312cf1b3791c50b9e7bf7f5" } },
@@ -27,15 +35,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Amir Raza",
-    title: "Amir Raza | Shopify Expert & Meta Ads Specialist",
-    description: "6,369 verified purchases at 4.65X average ROAS. Shopify stores, Meta, Google and TikTok ads, CRO. Book a free consultation.",
-    images: [{ url: "/og/amir-raza-share.jpg", width: 1200, height: 630, alt: "Amir Raza: Shopify stores that convert, Meta Ads that sell more. 6,369 verified sales at 4.65X ROAS" }],
+    title: shareTitle,
+    description: shareDescription,
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amir Raza | Shopify Expert & Meta Ads Specialist",
-    description: "6,369 verified purchases at 4.65X average ROAS. Shopify, Meta, Google and TikTok ads.",
-    images: ["/og/amir-raza-share.jpg"],
+    title: shareTitle,
+    description: shareDescription,
+    images: [shareImage],
   },
   other: { "geo.region": "PK-SD", "geo.placename": "Karachi", "geo.position": "24.8607;67.0011", ICBM: "24.8607, 67.0011" },
 };
