@@ -52,6 +52,7 @@ function Card({ review }: { review: Review }) {
         <span className="review-avatar" aria-hidden="true">{review.initials}</span>
         <div><h3>{review.name}</h3><p>{review.role}</p></div>
       </div>
+      {review.sourceUrl && <a className="rw-case" href={review.sourceUrl} target="_blank" rel="noopener noreferrer">Read the full review on {review.source} ↗</a>}
       {review.caseStudy && <Link prefetch={false} className="rw-case" href={`/case-studies/${review.caseStudy}`}>Read the case study →</Link>}
     </div>
   </article>;

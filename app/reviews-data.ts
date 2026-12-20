@@ -21,6 +21,8 @@ export type Review = {
   media?: ReviewMedia;
   caseStudy?: string;
   source?: "Google" | "WhatsApp" | "Email" | "Client";
+  /** Public page where the full review can be read. */
+  sourceUrl?: string;
 };
 
 export const googleProfileUrl = "https://share.google/30YLIZf7WbFRDufaM";
@@ -31,6 +33,8 @@ export const reviews: Review[] = [
   { initials: "MM", name: "Maaz Mirza", role: "Gentlook · Men’s accessories Shopify store", source: "Client",
     summary: "Maaz walks through the Gentlook store: the homepage, best-selling products, the Collar Fit product page and the checkout.",
     media: { type: "video", src: "/videos/gentlook-maaz-mirza.mp4", poster: "/images/reviews/gentlook-maaz-mirza.webp", title: "Maaz Mirza, Gentlook – video review", orientation: "portrait" } },
+  { initials: "MR", name: "Mani Rajput", role: "Shopify Store & Digital Marketing Client", rating: 5, source: "Google", sourceUrl: googleMapsUrl,
+    quote: "Mr. Amir is truly an expert in Shopify Store Creation and Digital Marketing. He didn't just build a store for me, he built a complete brand." },
   { initials: "HE", name: "HUK Enterprises", role: "Social Media Marketing Client", rating: 5, quote: "Consistent engagement, real customers — our DMs were flooded with orders within 2 months." },
   { initials: "IM", name: "Infinite Mart PK", role: "Graphic Design & Ads Client", rating: 5, caseStudy: "infinitemart", quote: "Sharp, on-brand creatives that actually worked — our CTR jumped right after switching to his designs." },
   { initials: "HA", name: "HairAgain International", role: "Shopify Store Client", rating: 5, caseStudy: "hairagain", quote: "Store built from scratch and generating sales since day one. Best investment we made." },

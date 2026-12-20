@@ -46,12 +46,14 @@ export default function ReviewsPage() {
           <h3>Send a video review</h3>
           <p>Record 30–60 seconds on your phone: who you are, what we worked on and the result. Send it on WhatsApp and it is added here.</p>
           <a className="button button-light button-outline" href={waLink(videoReviewText)}>Send on WhatsApp <span aria-hidden="true">→</span></a>
+          <small>Then post it on Google too · <a href={googleReviewUrl} target="_blank" rel="noopener noreferrer">Leave a Google review</a></small>
         </article>
         <article className="rv-option">
           <span className="rv-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM4 15l4.5-4.5 3.5 3.5 2.5-2.5L20 17" /><circle cx="15.5" cy="9" r="1.5" /></svg></span>
           <h3>Share a photo or screenshot</h3>
           <p>A photo of your team, your store or a results screenshot with a short written review. Send it on WhatsApp.</p>
           <a className="button button-light button-outline" href={waLink("Hi Amir, here is my review with a photo for your website:")}>Send on WhatsApp <span aria-hidden="true">→</span></a>
+          <small>Then post it on Google too · <a href={googleReviewUrl} target="_blank" rel="noopener noreferrer">Leave a Google review</a></small>
         </article>
       </div>
       <ol className="rv-steps">
@@ -59,7 +61,7 @@ export default function ReviewsPage() {
         <li><b>2</b><span>Share your honest experience and results.</span></li>
         <li><b>3</b><span>Your review is checked and published here with your permission.</span></li>
       </ol>
-      <p className="data-note">Reviews are published only with the client’s permission. Video and photo reviews are shown exactly as sent, without edits to what was said. See the work behind them in the <Link prefetch={false} href="/case-studies">case studies</Link>.</p>
+      <p className="data-note">Reviews sent to Amir are published only with the client’s permission. Google reviews are public; longer ones are shortened here and link to Google. Video and photo reviews are shown exactly as sent, without edits to what was said. See the work behind them in the <Link prefetch={false} href="/case-studies">case studies</Link>.</p>
     </div></section>
     <CTA />
   </PageShell>;
