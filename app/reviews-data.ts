@@ -40,5 +40,4 @@ export const reviews: Review[] = [
   { initials: "HA", name: "HairAgain International", role: "Shopify Store Client", rating: 5, caseStudy: "hairagain", quote: "Store built from scratch and generating sales since day one. Best investment we made." },
   { initials: "AW", name: "Awei Pakistan", role: "Electronics · Shopify Store & Social Media", rating: 5, caseStudy: "awei", quote: "Built our entire digital presence from zero — the credibility we gained was immediate." },
   { initials: "SC", name: "Scents by Scenterio", role: "Luxury Fragrances · Shopify & Brand Identity", rating: 5, caseStudy: "scentsby", quote: "A store that matches our premium identity — WhatsApp inquiries doubled in the first month." },
-  { initials: "RP", name: "RefletePK", role: "Premium Products · Meta Ads · 8.02X Purchase ROAS", rating: 5, caseStudy: "reflete", quote: "The documented purchase campaigns averaged 8.02X ROAS, with the strongest verified campaign reaching 10.85X." },
 ];
