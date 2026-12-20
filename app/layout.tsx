@@ -89,7 +89,10 @@ const personSchema = {
     { "@type": "Place", name: "Worldwide" },
   ],
   serviceType: ["Shopify Development", "WooCommerce Development", "Meta Ads Management", "Google Ads Management", "TikTok Ads Management", "Google Business Profile Optimization", "Conversion Rate Optimization", "Ad Creatives & Brand Design", "Ecommerce Strategy", "Daraz Store Management"],
-  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "21:00" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "23:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "18:00", closes: "23:00" },
+  ],
   address: { "@type": "PostalAddress", addressLocality: "Karachi", addressRegion: "Sindh", postalCode: "75300", addressCountry: "PK" },
   founder: {
     "@type": "Person",
