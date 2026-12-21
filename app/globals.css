@@ -2033,4 +2033,4 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
 .review-rating .review-stars{margin-top:0}
 
 /* count-up numbers: ghost holds final width, live text sits on top */
-.count-up{display:inline-grid;font-variant-numeric:tabular-nums}.count-up>span{grid-area:1/1}.count-up-ghost{visibility:hidden}
+.metric-grid b .count-up{display:inline-grid;font:inherit;color:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;margin:0;width:auto}.metric-grid b .count-up span{grid-area:1/1;display:block;font:inherit;color:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;margin:0;width:auto}.metric-grid b .count-up-ghost{visibility:hidden}
