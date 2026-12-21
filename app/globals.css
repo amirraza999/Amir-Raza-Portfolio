@@ -2031,3 +2031,6 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
 
 .review-rating{display:flex;align-items:center;gap:10px;margin-top:18px}
 .review-rating .review-stars{margin-top:0}
+
+/* count-up numbers: ghost holds final width, live text sits on top */
+.count-up{display:inline-grid;font-variant-numeric:tabular-nums}.count-up>span{grid-area:1/1}.count-up-ghost{visibility:hidden}
