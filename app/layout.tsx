@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   verification: { other: { "p:domain_verify": "370d967fe312cf1b3791c50b9e7bf7f5" } },
   metadataBase: new URL(siteUrl),
   title: { default: "Amir Raza | Shopify Expert & Meta Ads Specialist in Pakistan", template: "%s | Amir Raza" },
-  description: "Shopify expert and Meta Ads specialist in Karachi: 6,369 verified purchases at 4.65X average ROAS and 30 stores built. Free consultation.",
+  description: "Shopify expert and Meta Ads specialist in Karachi: 6,000+ verified purchases at 4X+ average ROAS and 30 stores built. Free consultation.",
   applicationName: "Amir Raza",
   category: "Ecommerce marketing",
   formatDetection: { telephone: false, email: false, address: false },

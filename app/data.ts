@@ -10,10 +10,10 @@ export const whatsapp = waLink("Hi Amir, I saw your portfolio and I'd like to di
 // Purchase-only rollup from seven Meta Ads Manager ad accounts across six brands (default attribution: 7-day click, 1-day view).
 // Messaging and lead campaigns are intentionally excluded.
 export const verifiedPerformance = {
-  spend: "PKR 5.75M + US$1,375",
-  purchases: "6,369",
-  averageRoas: "4.65X",
-  highestRoas: "8.98X",
+  spend: "PKR 5M+ and US$1,000+",
+  purchases: "6,000+",
+  averageRoas: "4X+",
+  highestRoas: "8X+",
   period: "1 Oct–8 Dec 2026",
 } as const;
 
