@@ -36,7 +36,7 @@ export const reviews: Review[] = [
   { initials: "MR", name: "Mani Rajput", role: "Shopify Store & Digital Marketing Client", rating: 5, source: "Google", sourceUrl: googleMapsUrl,
     quote: "Mr. Amir is truly an expert in Shopify Store Creation and Digital Marketing. He didn't just build a store for me, he built a complete brand." },
   { initials: "HE", name: "HUK Enterprises", role: "Social Media Marketing Client", rating: 5, quote: "Consistent engagement, real customers — our DMs were flooded with orders within 2 months." },
-  { initials: "IM", name: "Infinite Mart PK", role: "Graphic Design & Ads Client", rating: 5, caseStudy: "infinitemart", quote: "Sharp, on-brand creatives that actually worked — our CTR jumped right after switching to his designs." },
+  { initials: "MC", name: "Multi-category COD store", role: "Graphic Design & Ads Client", rating: 5, caseStudy: "multi-category-cod-store", quote: "Sharp, on-brand creatives that actually worked — our CTR jumped right after switching to his designs." },
   { initials: "HA", name: "HairAgain International", role: "Shopify Store Client", rating: 5, caseStudy: "hairagain", quote: "Store built from scratch and generating sales since day one. Best investment we made." },
   { initials: "AW", name: "Awei Pakistan", role: "Electronics · Shopify Store & Social Media", rating: 5, caseStudy: "awei", quote: "Built our entire digital presence from zero — the credibility we gained was immediate." },
   { initials: "SC", name: "Scents by Scenterio", role: "Luxury Fragrances · Shopify & Brand Identity", rating: 5, caseStudy: "scentsby", quote: "A store that matches our premium identity — WhatsApp inquiries doubled in the first month." },

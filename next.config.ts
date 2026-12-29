@@ -22,8 +22,17 @@ const nextConfig: NextConfig = {
       ["/case-study-:slug.html", "/case-studies/:slug"],
       ["/case-study-:slug", "/case-studies/:slug"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
+    // Case studies renamed to anonymous slugs at the client's request.
+    const anonymised = [
+      ["infinitemart", "multi-category-cod-store"],
+      ["uniqo", "general-ecommerce-pkr-usd"],
+      ["pikzy", "general-ecommerce-product-testing"],
+      ["autocrafte", "automotive-accessories-store"],
+      ["broscenz", "footwear-store"],
+    ].map(([from, to]) => ({ source: `/case-studies/${from}`, destination: `/case-studies/${to}`, permanent: true }));
     return [
       ...moved,
+      ...anonymised,
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.amirraza.me" }],
