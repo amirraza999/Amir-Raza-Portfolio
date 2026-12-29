@@ -18,10 +18,6 @@ export function Footer(){return <><footer className="footer"><div className="she
 export function PageShell({children}:{children:React.ReactNode}){return <main><Header/>{children}<Footer/></main>}
 export function PageHero({kicker,title,accent,copy}:{kicker:string;title:string;accent:string;copy:string}){return <section className="page-hero"><div className="shell"><span className="eyebrow">{kicker}</span><h1>{title}<br/><em>{accent}</em></h1><p>{copy}</p></div></section>}
 export function ProjectPreview({project,loading="lazy",size="card",href,external=false}:{project:Project;loading?:"eager"|"lazy";size?:"card"|"large";href?:string;external?:boolean}){
-  if(project.anon){
-    const card=<div className="anon-preview"><span>Meta Ads · purchase ROAS</span><b>{project.result.replace(" ROAS","")}</b><small>Client name withheld</small></div>;
-    return href?<Link prefetch={false} href={href} className="anon-preview-link" aria-label={`${project.name} case study`}>{card}</Link>:card;
-  }
   const images=projectScrollImages(project);
   return <DevicePreview name={project.name} desktop={images.desktop} tablet={images.tablet} mobile={images.mobile} loading={loading} size={size} href={href} external={external}/>;
 }

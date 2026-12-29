@@ -19,16 +19,17 @@ export const verifiedPerformance = {
 
 export type Project = {
   slug: string; name: string; domain: string; industry: string; image: string;
-  tags: string[]; result: string; category: string; featured?: boolean; caseStudy?: boolean; offline?: boolean; anon?: boolean;
+  tags: string[]; result: string; category: string; featured?: boolean; caseStudy?: boolean; offline?: boolean; anon?: boolean; assetSlug?: string;
 };
 
 const liveBrowserShots: Record<string,string> = {
   hairagain:"/images/live-browser/hairagain.jpg",
+  "footwear-store":"/images/live-browser/broscenz.jpg",
+  "multi-category-cod-store":"/images/live-browser/infinitemart.jpg",
   sheikh:"/images/live-browser/sheikh.jpg",
 };
 
 export function projectThumbnail(project:Project){
-  if(project.anon) return "/og/amir-raza-share.jpg";
   return liveBrowserShots[project.slug] || `/images/thumbs-hq/${project.image}`;
 }
 
@@ -36,20 +37,21 @@ export function projectThumbnail(project:Project){
 const tabletShots = new Set(["reflete","aistore","autocrafte","barakahnaturals","hairagain","jaji","mysbarshop","rabbitsplanet","raraavis","uniqo","uniquestorehub","wombin"]);
 
 export function projectScrollImages(project:Project){
-  const desktop=cdn(`/images/scroll/${project.slug}-desktop.webp`);
-  return {desktop, tablet:tabletShots.has(project.slug)?cdn(`/images/scroll/${project.slug}-tablet.webp`):desktop, mobile:cdn(`/images/scroll/${project.slug}-mobile.webp`)};
+  const key=project.assetSlug||project.slug;
+  const desktop=cdn(`/images/scroll/${key}-desktop.webp`);
+  return {desktop, tablet:tabletShots.has(key)?cdn(`/images/scroll/${key}-tablet.webp`):desktop, mobile:cdn(`/images/scroll/${key}-mobile.webp`)};
 }
 
 export const projects: Project[] = [
   {slug:"hairagain",name:"HairAgain International",domain:"hairagaininternational.com",industry:"Hair replacement · Beauty",image:"hairagain.webp",tags:["Shopify","Meta Ads","CRO"],result:"1,462 message conversations",category:"beauty",featured:true,caseStudy:true},
   {slug:"toupee",name:"Toupee Trends",domain:"toupeetrends.com",industry:"Hair patches · International",image:"toupee.webp",tags:["Shopify","International","USD"],result:"4.2X ROAS",category:"beauty",featured:true,caseStudy:true,offline:true},
-  {slug:"footwear-store",name:"Footwear store",domain:"",industry:"Footwear · Fashion",image:"broscenz.webp",tags:["Shopify","Meta Ads","Fashion"],result:"4X+ ROAS",category:"fashion",caseStudy:true,offline:true,anon:true},
+  {slug:"footwear-store",assetSlug:"broscenz",name:"Footwear store",domain:"",industry:"Footwear · Fashion",image:"broscenz.webp",tags:["Shopify","Meta Ads","Fashion"],result:"4X+ ROAS",category:"fashion",caseStudy:true,offline:true,anon:true},
   {slug:"jaji",name:"Jaji Electronics",domain:"jajielectronics.com",industry:"Electronics · Appliances",image:"jaji.webp",tags:["Shopify","SEO","100+ Products"],result:"35% organic growth",category:"electronics",caseStudy:true},
   {slug:"sheikh",name:"Sheikh Marketplace UAE",domain:"sheikhmarketplace.store",industry:"Health, beauty & home · UAE",image:"sheikh.webp",tags:["Shopify","UAE","Multi-category"],result:"5+ departments · UAE market",category:"general",featured:true,caseStudy:true,offline:true},
-  {slug:"general-ecommerce-pkr-usd",name:"General e-commerce store (PKR + USD)",domain:"",industry:"General e-commerce",image:"uniqo.webp",tags:["Shopify","Meta Ads","Pakistan"],result:"4X+ ROAS",category:"general",caseStudy:true,offline:true,anon:true},
-  {slug:"general-ecommerce-product-testing",name:"General e-commerce store (product testing)",domain:"",industry:"General e-commerce",image:"pikzy.webp",tags:["Shopify","Meta Ads","Scale"],result:"4X+ ROAS",category:"general",featured:true,caseStudy:true,offline:true,anon:true},
-  {slug:"multi-category-cod-store",name:"Multi-category COD store",domain:"",industry:"Multi-category · COD",image:"infinitemart.webp",tags:["Shopify","Meta Ads","CRO"],result:"5X+ ROAS",category:"general",featured:true,caseStudy:true,offline:true,anon:true},
-  {slug:"automotive-accessories-store",name:"Automotive accessories store",domain:"",industry:"Automotive accessories",image:"autocrafte.webp",tags:["Shopify","Meta Ads","CRO"],result:"3X+ ROAS",category:"niche",caseStudy:true,offline:true,anon:true},
+  {slug:"general-ecommerce-pkr-usd",assetSlug:"uniqo",name:"General e-commerce store (PKR + USD)",domain:"",industry:"General e-commerce",image:"uniqo.webp",tags:["Shopify","Meta Ads","Pakistan"],result:"4X+ ROAS",category:"general",caseStudy:true,offline:true,anon:true},
+  {slug:"general-ecommerce-product-testing",assetSlug:"pikzy",name:"General e-commerce store (product testing)",domain:"",industry:"General e-commerce",image:"pikzy.webp",tags:["Shopify","Meta Ads","Scale"],result:"4X+ ROAS",category:"general",featured:true,caseStudy:true,offline:true,anon:true},
+  {slug:"multi-category-cod-store",assetSlug:"infinitemart",name:"Multi-category COD store",domain:"",industry:"Multi-category · COD",image:"infinitemart.webp",tags:["Shopify","Meta Ads","CRO"],result:"5X+ ROAS",category:"general",featured:true,caseStudy:true,offline:true,anon:true},
+  {slug:"automotive-accessories-store",assetSlug:"autocrafte",name:"Automotive accessories store",domain:"",industry:"Automotive accessories",image:"autocrafte.webp",tags:["Shopify","Meta Ads","CRO"],result:"3X+ ROAS",category:"niche",caseStudy:true,offline:true,anon:true},
   {slug:"scentsby",name:"Scents by Scenterio",domain:"scentsbyscenterio.com",industry:"Perfumes · Fragrance",image:"scentsby.webp",tags:["Shopify","Luxury","Branding"],result:"55% sales growth",category:"beauty",caseStudy:true,offline:true},
   {slug:"awei",name:"Awei Pakistan",domain:"aweipakistan.com",industry:"Audio electronics",image:"awei.webp",tags:["Shopify","Meta Ads","Authority"],result:"2.8X ROAS · 3X audience",category:"electronics",featured:true,caseStudy:true},
   {slug:"aistore",name:"AI Store",domain:"aistore.ae",industry:"Electronics marketplace · UAE",image:"aistore.webp",tags:["Shopify","Custom development","Arabic RTL"],result:"Bilingual English + Arabic marketplace",category:"electronics",featured:true,caseStudy:true},

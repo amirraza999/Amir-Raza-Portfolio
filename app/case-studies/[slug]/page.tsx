@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageShell, ProjectPreview, RoasMeter } from "../../components";
+import { PageShell, ProjectCard, ProjectPreview, RoasMeter } from "../../components";
 import { caseDetails, projectThumbnail, projects, waLink } from "../../data";
 import { reviews } from "../../reviews-data";
 import { JsonLd, PageSchema, lastUpdated, pageMeta } from "../../seo";
@@ -65,7 +65,16 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
     ["Platforms",platforms||undefined],
   ];
   const results=detail.results??(detail.metricsPeriod?detail.metrics.map(m=>({metric:m.label.charAt(0).toUpperCase()+m.label.slice(1),value:m.value})):[]);
+  const related=projects.filter(p=>p.caseStudy&&p.slug!==slug&&caseDetails[p.slug]).sort((a,b)=>Number(b.category===project.category)-Number(a.category===project.category)).slice(0,3);
+  const faqs:[string,string][]=[
+    ["What does this case study measure?",detail.metricsPeriod?`${roasMetric?"Purchase-only Meta Ads results":"Meta Ads messaging results"} from Meta Ads Manager for ${detail.metricsPeriod}, using default attribution (7-day click, 1-day view).`:"This case study describes the store build and the improvements made. No ad-performance figures are claimed."],
+    ["What was delivered?",`${services.join(", ")}${detail.market?`, for the ${detail.market} market`:""}.`],
+    ...(project.anon?[["Why is the client name not shown?","The client asked to keep their name and exact figures private. ROAS is therefore shown as a rounded-down lower bound (for example 5X+), so the real result is higher, never lower."] as [string,string]]:[]),
+    ["Will I get the same result?","Results vary by business, offer, market, budget and execution. A free strategy call is the quickest way to see what is realistic for your store."],
+  ];
+  const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
   return <PageShell>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
     <PageSchema path={`/case-studies/${slug}`} name={`${project.name} case study`} description={detail.intro} crumbs={[["Case Studies","/case-studies"],[project.name,`/case-studies/${slug}`]]} speakable={[".case-hero h1",".case-hero p",".cs-snapshot"]}/>
     <JsonLd data={{"@context":"https://schema.org","@type":"Article","@id":`https://amirraza.me/case-studies/${slug}#article`,headline:h1,description:detail.intro,image:`https://amirraza.me${projectThumbnail(project)}`,dateModified:lastUpdated,inLanguage:"en",author:{"@id":"https://amirraza.me/#person"},publisher:{"@id":"https://amirraza.me/#business"},mainEntityOfPage:`https://amirraza.me/case-studies/${slug}`,...(project.anon?{}:{about:{"@type":"Organization",name:project.name,url:`https://${project.domain}`}}),keywords:project.tags.join(", "),articleSection:project.industry}}/>
 
@@ -75,7 +84,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
       <h1 className={detail.metricsPeriod?"cs-headline":undefined}>{h1}</h1>
       <p>{detail.intro}</p>
       {!project.offline&&<a className="case-live-link" href={`https://${project.domain}/`} target="_blank" rel="noopener noreferrer">Visit live store <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
-      <div className="case-metrics">{detail.metrics.map(m=><div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>)}</div>{detail.metricsPeriod&&<p className="case-period">Source: Meta Ads Manager · purchase-only · {detail.metricsPeriod}</p>}
+      <div className="case-metrics">{detail.metrics.map(m=><div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>)}</div>
     </div></section>
 
     {/* 2. At-a-glance snapshot */}
@@ -84,7 +93,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
       <dl className="cs-snapshot">{snapshot.filter(([,v])=>v).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div></section>
 
-    {!project.anon&&<section className="case-showcase"><div className="shell"><div className="case-showcase-copy"><span className="eyebrow">The storefront</span><h2>Designed across<br/><em>every key view.</em></h2><p>Homepage, product discovery and lower-page details presented together in one complete website showcase.</p></div><div className="case-preview"><ProjectPreview project={project} loading="eager" size="large"/></div></div></section>}
+    <section className="case-showcase"><div className="shell"><div className="case-showcase-copy"><span className="eyebrow">The storefront</span><h2>Designed across<br/><em>every key view.</em></h2><p>Homepage, product discovery and lower-page details presented together in one complete website showcase.</p></div><div className="case-preview"><ProjectPreview project={project} loading="eager" size="large"/></div></div></section>
 
     {/* 3–4. Background and challenge */}
     <section className="section case-study-content"><div className="shell study-grid">
@@ -120,6 +129,18 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
       <div className="section-head"><div><span className="eyebrow">Key takeaways</span><h2>Lessons for<br/><em>your store.</em></h2></div></div>
       <ul className="cs-lessons">{((detail.metricsPeriod||services.some(s=>/ads/i.test(s)))?takeaways:buildTakeaways.filter(([t])=>!/language/.test(t)||(detail.services??[]).some(s=>/RTL/.test(s)))).map(([t,d])=><li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
     </div></section>
+
+    {/* FAQ */}
+    <section className="section cs-faq"><div className="shell">
+      <div className="section-head"><div><span className="eyebrow">Common questions</span><h2>About this<br/><em>case study.</em></h2></div></div>
+      <div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<i aria-hidden="true">+</i></summary><p>{a}</p></details>)}</div>
+    </div></section>
+
+    {/* Related case studies */}
+    {related.length>0&&<section className="section soft cs-related"><div className="shell">
+      <div className="section-head"><div><span className="eyebrow">More case studies</span><h2>Keep<br/><em>exploring.</em></h2></div><Link prefetch={false} className="text-link" href="/case-studies">All case studies →</Link></div>
+      <div className="project-grid case-study-grid">{related.map((p,i)=><ProjectCard key={p.slug} project={p} index={i+2}/>)}</div>
+    </div></section>}
 
     {/* 10. Call to action */}
     <section className="cta"><div className="shell"><div className="cta-panel"><div className="cta-copy"><h2>Want a similar growth system for your store?</h2><p>Book a free strategy call with Amir Raza. He will review your store, advertising and biggest conversion opportunity, then recommend the most practical next step.</p></div><a className="button cta-button" href={waLink(`Hi Amir, I read the ${project.name} case study and I'd like to book a free strategy call.`)}>Book your free strategy call <span>→</span></a></div></div></section>

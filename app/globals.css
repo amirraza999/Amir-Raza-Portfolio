@@ -2041,3 +2041,8 @@ html[data-theme="dark"] .dp-laptop-base,html[data-theme="dark"] .dp-notch,html[d
 .anon-preview span{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .anon-preview b{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1}
 .anon-preview small{font-size:.8rem;opacity:.75}
+
+/* Case study hero: tighter source line and bottom spacing */
+.case-hero .case-period{margin-top:18px;font-size:14px}
+.case-hero{padding-bottom:64px}
+@media(max-width:800px){.case-hero{padding-bottom:40px}}
