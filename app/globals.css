@@ -705,7 +705,7 @@ body{font-family:var(--font-satoshi),"Open Sans","Segoe UI",Arial,sans-serif;fon
   object-fit:cover;
   object-position:center 25%;
 }
-.project-visual img.crop-broscenz{object-position:center 6%}
+.project-visual img.crop-footwear-store{object-position:center 6%}
 .project-visual img.reference-ready-shot{object-fit:cover;object-position:center top}
 .case-showcase-frame img.website-focus{
   width:100%;
@@ -713,7 +713,7 @@ body{font-family:var(--font-satoshi),"Open Sans","Segoe UI",Arial,sans-serif;fon
   object-fit:cover;
   object-position:center 25%;
 }
-.case-showcase-frame img.crop-broscenz{object-position:center 6%}
+.case-showcase-frame img.crop-footwear-store{object-position:center 6%}
 .case-showcase-frame img.reference-ready-shot{width:100%;height:100%;object-fit:cover;object-position:center top}
 @media(max-width:800px){
   .project-meta{grid-template-columns:minmax(0,1fr) auto;gap:12px}
@@ -1009,7 +1009,7 @@ body{font-family:var(--font-satoshi),"Open Sans","Segoe UI",Arial,sans-serif;fon
 .project-visual img,
 .project-visual img.website-focus,
 .project-visual img.reference-ready-shot,
-.project-visual img.crop-broscenz{
+.project-visual img.crop-footwear-store{
   width:100%;
   height:100%;
   object-fit:contain;
@@ -1235,7 +1235,7 @@ html[data-theme="dark"] .carousel-dots button.active::before,html[data-theme="da
 .project-visual .project-browser-screen img,
 .project-visual .project-browser-screen img.website-focus,
 .project-visual .project-browser-screen img.reference-ready-shot,
-.project-visual .project-browser-screen img.crop-broscenz,
+.project-visual .project-browser-screen img.crop-footwear-store,
 .home-featured-grid .project-visual .project-browser-screen img{
   display:block;
   width:100%;
@@ -1344,7 +1344,7 @@ html[data-theme="dark"] .carousel-dots button.active::before,html[data-theme="da
 .project-panel img,
 .project-panel img.website-focus,
 .project-panel img.reference-ready-shot,
-.project-panel img.crop-broscenz{
+.project-panel img.crop-footwear-store{
   display:block;
   width:100%;
   height:100%;
@@ -1359,7 +1359,7 @@ html[data-theme="dark"] .carousel-dots button.active::before,html[data-theme="da
 .home-featured-grid .project-panel img,
 .home-featured-grid .project-panel img.website-focus,
 .home-featured-grid .project-panel img.reference-ready-shot,
-.home-featured-grid .project-panel img.crop-broscenz{
+.home-featured-grid .project-panel img.crop-footwear-store{
   height:100%;
 }
 .project-panel-left{
