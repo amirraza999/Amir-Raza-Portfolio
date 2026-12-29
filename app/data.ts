@@ -24,9 +24,7 @@ export type Project = {
 
 const liveBrowserShots: Record<string,string> = {
   hairagain:"/images/live-browser/hairagain.jpg",
-  broscenz:"/images/live-browser/broscenz.jpg",
   sheikh:"/images/live-browser/sheikh.jpg",
-  infinitemart:"/images/live-browser/infinitemart.jpg",
 };
 
 export function projectThumbnail(project:Project){
